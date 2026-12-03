@@ -1250,6 +1250,199 @@
   #recommendations .recCard {
     scroll-margin-top: 90px;
   }
+}/* =========================================
+   PORTFOLIO SPACING REFINEMENTS
+   ========================================= */
+
+
+/* 1. Consistent section spacing */
+
+section {
+  padding: 64px 0;
+}
+
+.case.case2 {
+  padding-bottom: 48px;
+}
+
+.behindProduct {
+  padding-top: 48px;
+}
+
+
+/* 2. Section headings and descriptions */
+
+.sectionHead {
+  margin-bottom: 32px;
+}
+
+.sectionHead p {
+  margin-top: 12px;
+}
+
+#recommendations .sectionHead {
+  margin-bottom: 32px;
+}
+
+
+/* 3. Case study introduction */
+
+.caseHero {
+  gap: 32px;
+}
+
+.mobileWebIntro img {
+  max-height: 440px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.story {
+  margin-top: 32px;
+  gap: 16px;
+}
+
+
+/* 4. Case study outcome cards */
+
+.story .impactCard .impact {
+  margin: 8px 0 2px;
+}
+
+.story .impactCard p {
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+
+.story .impactCard p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* 5. Case study supporting visuals */
+
+.productShowcase,
+.evidence {
+  margin-top: 32px;
+}
+
+
+/* 6. Recommendations - desktop alignment */
+
+@media (min-width: 901px) {
+
+  #recommendations .recPerson {
+    min-height: 84px;
+  }
+
+  #recommendations .recDetails:not([open]) summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    min-height: 100%;
+  }
+
+  #recommendations .recDetails:not([open]) .recToggle {
+    margin-top: auto;
+  }
+
+}
+
+
+/* 7. Contact and footer */
+
+#contact.footer {
+  padding-top: 64px;
+}
+
+#contact .footer-bottom {
+  margin-top: 40px;
+}
+
+
+/* =========================================
+   MOBILE AND TABLET SPACING
+   ========================================= */
+
+@media (max-width: 900px) {
+
+  section {
+    padding: 48px 0;
+  }
+
+  .hero {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .heroGrid {
+    gap: 32px;
+  }
+
+  .sectionHead {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .sectionHead p {
+    margin-top: 12px;
+  }
+
+  #recommendations .sectionHead {
+    margin-bottom: 24px;
+  }
+
+  .caseHero {
+    gap: 24px;
+  }
+
+  .story,
+  .productShowcase,
+  .evidence {
+    margin-top: 24px;
+  }
+
+  .story .card {
+    min-height: 0;
+  }
+
+  #recommendations .recCard {
+    padding: 22px;
+  }
+
+  #contact.footer {
+    padding-top: 48px;
+  }
+
+  #contact .footer-bottom {
+    margin-top: 32px;
+  }
+
+}
+
+
+/* Smaller mobile screens */
+
+@media (max-width: 560px) {
+
+  section {
+    padding: 40px 0;
+  }
+
+  .case.case2 {
+    padding-bottom: 40px;
+  }
+
+  .behindProduct {
+    padding-top: 40px;
+  }
+
+  .mobileWebIntro img {
+    max-height: 420px;
+  }
+
 }
 </style></head><body>
 <nav class="nav">
