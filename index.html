@@ -124,9 +124,12 @@
 }
 
 .case2 .caseMeta .chip {
-  background: #e8eefc;
-  color: var(--blue);
-}#recommendations .recQuote {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid #cdd6e8;
+  font-weight: 500;
+}
+#recommendations .recQuote {
   color: var(--muted);
   font-size: 17px;
   font-weight: 400;
@@ -952,13 +955,13 @@
 
 .practice-tags span {
   display: inline-flex;
-  background: #ffffff;
-  border: 1px solid #e2e5eb;
+  background: #edf1fc;
+  border: 1px solid #d5deed;
   border-radius: 6px;
   padding: 5px 9px;
-  color: #475467;
+  color: #344054;
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 /* Toolkit categories */
@@ -1443,6 +1446,356 @@ section {
     max-height: 420px;
   }
 
+}/* Refine spacing between Hero and What I Bring */
+
+.hero {
+  padding-bottom: 32px;
+}
+
+.hero + section {
+  padding-top: 40px;
+}
+
+/* Mobile spacing */
+
+@media (max-width: 900px) {
+  .hero {
+    padding-bottom: 24px;
+  }
+
+  .hero + section {
+    padding-top: 24px;
+  }
+}/* ===== SECTION IDENTITIES ===== */
+
+/* 1. WHAT I BRING */
+
+.hero + section {
+  background: #edf1fc;
+  padding: 48px 0;
+}
+
+/* 2. HOW I WORK */
+
+#how {
+  background: #f2f5fc;
+}
+
+#how .step .n {
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+}
+
+#how {
+  background: #f2f5fc;
+}
+
+#how .sectionHead {
+  display: block;
+  text-align: center;
+}
+
+#how .sectionHead .eyebrow {
+  margin-bottom: 12px;
+}
+
+#how .sectionHead p {
+  margin: 12px auto 0;
+}
+
+#how .process {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+}
+
+#how .step {
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0 0 12px;
+}
+
+#how .step .n {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  height: 32px;
+  background: transparent;
+  border-radius: 0;
+  color: var(--blue);
+}
+
+#how .step .n svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#how .step .n span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+#how .step-output {
+  border-color: #cdd7ec;
+}
+
+#how .how-practice {
+  background: #fff;
+  border: 1px solid #dfe5f1;
+}
+
+
+
+/* MOBILE AND TABLET */
+
+@media (max-width: 900px) {
+
+  .hero + section {
+    padding: 36px 0;
+  }
+
+  .hero + section .valueGrid .card {
+    padding: 20px 0;
+  }
+
+  .hero + section .valueGrid .card:first-child {
+    padding-top: 0;
+  }
+
+  .hero + section .valueGrid .card:last-child {
+    padding-bottom: 0;
+  }
+
+  .hero + section .valueGrid .card + .card {
+    border-left: 0;
+    border-top: 1px solid #c8d2ea;
+  }
+
+  #how .sectionHead {
+    text-align: left;
+  }
+
+  #how .sectionHead p {
+    margin: 12px 0 0;
+  }
+
+  #how .process {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  #how .step {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 0 16px;
+    align-items: start;
+  }
+
+  #how .step:last-child {
+    grid-column: auto;
+  }
+
+  #how .step .n {
+    grid-row: 1 / 4;
+  }
+
+  #how .step h4 {
+    grid-column: 2;
+    margin: 4px 0 8px;
+  }
+
+  #how .step p,
+  #how .step-output {
+    grid-column: 2;
+  }
+
+  #how .step-output {
+    margin-top: 0;
+    padding-top: 8px;
+  }
+
+  #how .step:not(:last-child)::after {
+    top: 38px;
+    bottom: -22px;
+    left: 18px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  #recommendations .recGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Partner Platform — visual refinements */
+
+.case2 .story .card:not(.impactCard) h4 {
+  margin: 12px 0 10px;
+}
+
+.case2 .story .card:not(.impactCard) p {
+  margin: 0;
+}
+
+.case2 .evidence img {
+  display: block;
+  border: 1px solid var(--line);
+}
+
+.case2 .evidence .contain {
+  background: #ffffff;
+  padding: 12px;
+}
+
+.case2 .evidence .caption {
+  margin-top: 10px;
+  line-height: 1.55;
+}
+
+.case2 .transitionNote {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+}.case2 .transitionNote {
+  background: #dfe7fb;
+  border: 1px solid #c1cdef;
+  border-left: 4px solid var(--blue);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 24px;
+  color: #475467;
+}/* HOW I WORK — RESTORE ORIGINAL DESIGN */
+
+#how {
+  background: #ffffff;
+}
+
+/* Heading alignment */
+
+#how .sectionHead {
+  display: grid;
+  grid-template-columns: .36fr 1fr;
+  gap: 50px;
+  text-align: left;
+  align-items: start;
+}
+
+#how .sectionHead .eyebrow {
+  margin-bottom: 0;
+}
+
+#how .sectionHead p {
+  margin: 12px 0 0;
+}
+
+/* Lifecycle cards */
+
+#how .process {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#how .step {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 18px;
+}
+
+#how .step:not(:last-child)::after {
+  display: none;
+}
+
+/* Number blocks */
+
+#how .step .n {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+#how .step .n svg {
+  display: none;
+}
+
+#how .step .n span {
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Card content and aligned outputs */
+
+#how .step h4 {
+  margin: 18px 0 10px;
+}
+
+#how .step-output {
+  margin-top: auto;
+  padding-top: 14px;
+  border-color: var(--line);
+}
+
+/* Product practice panel */
+
+#how .how-practice {
+  background: #ffffff;
+  border: 1px solid #dfe5f1;
+}
+/* Tablet and mobile */
+
+@media (max-width: 900px) {
+  #how .sectionHead {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  #how .process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #how .process {
+    grid-template-columns: 1fr;
+  }
+}section#how {
+  background: #f2f5fc;
+}/* WHAT I BRING — Colour refinement */
+
+.hero + section {
+  background: #edf1fc;
+}
+
+.hero + section .valueGrid .card {
+  background: #ffffff;
+}/* Consistent section background colours */
+
+.hero + section,
+.case.case2,
+section#how {
+  background: #edf1fc;
 }
 </style></head><body>
 <nav class="nav">
@@ -1484,7 +1837,8 @@ section {
 
       <div>
         <div class="eyebrow">
-          Product Manager · 5+ YEARS · B2C marketplaces &amp; consumer products
+          Product Manager · 5+ YEARS · B2C marketplaces &amp;<br>
+<span style="white-space: nowrap;">Consumer products</span>
         </div>
 
         <h1>I build at the intersection of <em>People, Product</em> and <em>Business</em></h1>
@@ -1596,7 +1950,7 @@ section {
   </div>
 </header><section><div class="wrap"><div class="sectionHead"><div class="eyebrow">What I bring</div><div><h2>Marketplace thinking, growth discipline and hands-on product leadership.</h2><p>I’m strongest where customer experience, business outcomes and operational complexity meet, especially in B2C marketplaces and consumer apps.</p></div></div><div class="valueGrid"><div class="card"><div class="valueTitle"><span class="valueIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v10H4z"/><path d="M3 10l2-5h14l2 5"/><path d="M8 20v-6h8v6"/></svg></span><b>Marketplace builder</b></div><p>Founding team member of Decathlon Play. Helped take a two-sided marketplace from early stage to 1M users who booked.</p></div><div class="card"><div class="valueTitle"><span class="valueIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9"/><path d="M10 18V12"/><path d="M16 18V6"/><path d="M3 7l6-3 4 2 7-4"/><path d="M17 2h3v3"/></svg></span><b>Growth through product</b></div><p>Increased conversion through mobile-first journeys, product optimisation, analytics, experimentation and continuous friction removal.</p></div><div class="card"><div class="valueTitle"><span class="valueIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="16" cy="17" r="3"/><path d="M10.5 10.5l3-1.5M10.5 13.5l3 1.5"/></svg></span><b>Operational transformer</b></div><p>Scaled partner onboarding by replacing manual hand-holding with self-service, automation and targeted human review.</p></div></div></div></section>
 <section id="work" class="case"><div class="wrap"><div class="caseHero decathlonCaseHero"><div><div class="eyebrow">Case study 01 · Senior Product Manager · 2020 to 2023</div><h3>Decathlon Play</h3><p class="caseLead">A two-sided B2B2C marketplace helping people discover, learn and play sport through events, coaching, playgrounds and community-led experiences. I was the sole PM, working across web, Android, iOS, partner management app and onboarding website.</p><div class="caseMeta"><span class="chip">Two-Sided Marketplace</span><span class="chip">Product Vision & Strategy</span><span class="chip">Discovery</span><span class="chip">Conversion</span><span class="chip">Analytics</span><span class="chip">Personalization</span></div></div><div class="mobileWebIntro"><img src="assets/mobile-web-phone.png" alt="Decathlon Play mobile web homepage"><div class="caption"><strong>Mobile web:</strong> quick discovery and booking for users arriving through search, QR codes or shared links.</div></div></div><div class="story"><div class="card"><div class="tag">THE FRICTION</div><h4>A fragmented sports ecosystem</h4><p>People lacked a single place to discover and book opportunities to learn, play and participate in sport. Partners had no unified way to reach customers.</p></div><div class="card"><div class="tag">THE APPROACH</div><h4>Make discovery and booking effortless</h4><p>I prioritised a mobile-first experience, simplified the booking journey and focused the roadmap on better discovery, trust and conversion.</p></div><div class="card"><div class="tag">WHAT CHANGED</div><h4>From fragmented discovery to one connected journey</h4><p>Users could discover, compare and book sporting opportunities in one place, with simpler sign-up, personalised discovery and stronger trust through ratings, reviews and sharing.</p></div><div class="card impactCard"><div class="tag" style="color:#6ee7b7">OUTCOMES</div><div class="impact">50K → 1M</div><p>unique users who booked</p><div class="impact">25% → 32%+</div><p>app booking conversion</p><div class="impact">13 → 72</div><p>store platform adoption</p><div class="impact">85%+</div><p>CSAT</p></div></div><div class="productShowcase"><div class="desktopShot"><div class="showcaseMedia"><img src="assets/web-home.png" alt="Decathlon Play desktop marketplace experience"></div><div class="caption"><strong>Desktop web:</strong>&nbsp;location-led discovery brought events, coaching and playgrounds across cities into one searchable marketplace.</div></div><div class="appShotGroup"><div class="appScreens"><img src="assets/app-home-tight.png" alt="Decathlon Play app home experience"><img src="assets/app-services-tight.png" alt="Decathlon Play app services experience"></div><div class="caption"><strong>Native app:</strong>&nbsp;service-led discovery for events, challenges, playgrounds, coaching and workshops, designed to move users from intent to booking with fewer steps.</div></div></div></div></section>
-<section class="case case2"><div class="wrap"><div class="caseHero"><div><div class="eyebrow">Case study 02 · Product Manager · 2018 to 2020</div><h3>Partner Platform & Automation</h3><p class="caseLead">The supply-side platform behind Decathlon Play, designed to simplify partner onboarding and empower coaches, event organisers and facility providers to independently manage and grow their sporting offerings through self-service tools and automation.</p><div class="caseMeta"><span class="chip">0→1 platform</span><span class="chip">B2B Platform</span><span class="chip">KYC & Compliance</span><span class="chip">Workflow Automation</span><span class="chip">Supply-Side Growth</span></div></div><div class="visual"><img src="assets/afs.png" alt="All For Sport partner platform"></div></div><div class="story"><div class="card"><div class="tag">THE FRICTION</div><h4>A bottleneck to marketplace growth</h4><p>Onboarding was manual and dependency-heavy. Extensive paperwork and verification created operational bottlenecks, delaying partner activation and limiting marketplace growth.</p></div><div class="card"><div class="tag">DISCOVERY</div><h4>Separate judgment from repetition</h4><p>I mapped the journey and <strong>seven manual decision points</strong>, then identified which decisions truly needed people and which could be automated safely.</p></div><div class="card"><div class="tag">THE SOLUTION</div><h4>Self-service with guardrails</h4><p></p><p>I introduced self-service onboarding and automated KYC, fraud scoring and document validation, reserving human intervention for exceptions and escalations.</p></div><div class="card impactCard"><div class="tag" style="color:#6ee7b7">OUTCOMES</div><div class="impact">1 to 3 days</div><p>end-to-end onboarding</p><div class="impact">630+</div><p>operational hours saved yearly</p><div class="impact">1,000+</div><p>partners onboarded</p><div class="impact">4.5+ / 5</div><p>partner satisfaction</p></div></div><div class="evidence"><div><img class="contain" src="assets/recognition-new.png" alt="Decathlon recognition for partner onboarding work"><div class="caption"><strong>Recognition for impact:</strong> recognised internally for reducing partner onboarding from 4–6 weeks to 1–3 days, improving partner happiness and accelerating adoption.</div></div><div><img src="assets/partners.jpg" alt="Working with partners"><div class="caption"><strong>Working with partners:</strong> Meeting partners firsthand to understand their pain points, identify what they needed to deliver their services, and translate those insights into product solutions.</div></div></div><div class="transitionNote"><strong>From platform to ecosystem.</strong> Building the product was only part of the work. Scaling it meant helping teams, partners and stakeholders understand it, trust it and use it confidently.</div></div></section>
+<section class="case case2"><div class="wrap"><div class="caseHero"><div><div class="eyebrow">Case study 02 · Product Manager · 2018 to 2020</div><h3>Partner Platform & Automation</h3><p class="caseLead">The supply-side platform behind Decathlon Play, designed to simplify partner onboarding and empower coaches, event organisers and facility providers to independently manage and grow their sporting offerings through self-service tools and automation.</p><div class="caseMeta"><span class="chip">0→1 Product</span><span class="chip">B2B Platform</span><span class="chip">KYC & Compliance</span><span class="chip">Workflow Automation</span><span class="chip">Supply-Side Growth</span></div></div><div class="visual"><img src="assets/afs.png" alt="All For Sport partner platform"></div></div><div class="story"><div class="card"><div class="tag">THE FRICTION</div><h4>A bottleneck to marketplace growth</h4><p>Onboarding was manual and dependency-heavy. Extensive paperwork and verification created operational bottlenecks, delaying partner activation and limiting marketplace growth.</p></div><div class="card"><div class="tag">DISCOVERY</div><h4>Separate judgment from repetition</h4><p>I mapped the journey and <strong>seven manual decision points</strong>, then identified which decisions truly needed people and which could be automated safely.</p></div><div class="card"><div class="tag">THE SOLUTION</div><h4>Self-service with guardrails</h4><p></p><p>I introduced self-service onboarding and automated KYC, fraud scoring and document validation, reserving human intervention for exceptions and escalations.</p></div><div class="card impactCard"><div class="tag" style="color:#6ee7b7">OUTCOMES</div><div class="impact">1 to 3 days</div><p>end-to-end onboarding</p><div class="impact">630+</div><p>operational hours saved yearly</p><div class="impact">1,000+</div><p>partners onboarded</p><div class="impact">4.5+ / 5</div><p>partner satisfaction</p></div></div><div class="evidence"><div><img class="contain" src="assets/recognition-new.png" alt="Decathlon recognition for partner onboarding work"><div class="caption"><strong>Recognition for impact:</strong> recognised internally for reducing partner onboarding from 4–6 weeks to 1–3 days, improving partner happiness and accelerating adoption.</div></div><div><img src="assets/partners.jpg" alt="Working with partners"><div class="caption"><strong>Working with partners:</strong> Meeting partners firsthand to understand their pain points, identify what they needed to deliver their services, and translate those insights into product solutions.</div></div></div><div class="transitionNote" style="background:#f8faff; border:1px solid #d5deed; border-left:3px solid #2843c7; border-radius:8px; padding:12px 16px; margin-top:24px;"><strong>From platform to ecosystem.</strong> Building the product was only part of the work. Scaling it meant helping teams, partners and stakeholders understand it, trust it and use it confidently.</div></div></section>
 <section class="behindProduct"><div class="wrap"><div class="sectionHead"><div class="eyebrow">Behind the product</div><div><h2>Product is a team sport.</h2><p>I believe building meaningful products starts with staying close to the people who use, build and support them: users, partners, retail teams, engineering, design, operations and business stakeholders.</p></div></div><div class="gallery"><img src="assets/workshop.jpg" alt="Cross-functional workshop"><img src="assets/store.jpg" alt="Decathlon store visit"><img src="assets/leadership.jpg" alt="Cross-functional team"><img src="assets/team.jpg" alt="Product team"></div></div></section>
 <section id="how">
   <div class="wrap">
@@ -1636,7 +1990,7 @@ section {
       </div>
 
       <div class="step">
-        <div class="n">03</div>
+       <div class="n">03</div>
         <h4>Build &amp; Launch</h4>
         <p>Align cross-functional teams, validate solutions
           and deliver iteratively.</p>
@@ -1647,7 +2001,7 @@ section {
       </div>
 
       <div class="step">
-        <div class="n">04</div>
+       <div class="n">04</div>
         <h4>Measure</h4>
         <p>Analyse conversion, engagement, retention and
           product performance.</p>
@@ -1754,12 +2108,22 @@ section {
 
           <div class="practice-tool-group">
             <strong>Delivery &amp; Collaboration</strong>
-            <p>Jira · Confluence · Figma · Miro</p>
+            <div class="practice-tags">
+  <span>Jira</span>
+  <span>Confluence</span>
+  <span>Figma</span>
+  <span>Miro</span>
+</div>
           </div>
 
           <div class="practice-tool-group">
             <strong>Analytics &amp; Experimentation</strong>
-            <p>Google Analytics · Looker Studio · Hotjar · Mixpanel</p>
+            <div class="practice-tags">
+  <span>Google Analytics</span>
+  <span>Looker Studio</span>
+  <span>Hotjar</span>
+  <span>Mixpanel</span>
+</div>
           </div>
         </div>
 
