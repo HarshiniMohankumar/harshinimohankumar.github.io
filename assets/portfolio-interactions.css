@@ -1,0 +1,182 @@
+/* Portfolio micro-interactions. Load after the existing portfolio CSS. */
+.nav { position: sticky; }
+.portfolio-progress {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 2px; pointer-events: none; overflow: hidden;
+}
+.portfolio-progress span {
+  display: block; width: 100%; height: 100%; background: var(--blue, #2843c7);
+  transform: scaleX(0); transform-origin: left center;
+}
+#main-navigation a[aria-current="location"] {
+  color: var(--blue, #2843c7) !important;
+  text-decoration: underline; text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+#work, #how, #recommendations, #about, #contact { scroll-margin-top: 84px; }
+.btn, .valueGrid .card, #how .step, .recCard, .recToggle, .recToggle::after {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease,
+    box-shadow .18s ease, transform .18s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .valueGrid .card:hover, #how .step:hover, .recCard:hover {
+    box-shadow: 0 5px 16px rgba(16, 24, 40, .075);
+    transform: translateY(-2px);
+  }
+  .btn.primary:hover { background: var(--blue, #2843c7); border-color: var(--blue, #2843c7); }
+  .btn:not(.primary):hover { background: #edf1fc; border-color: var(--blue, #2843c7); color: var(--blue, #2843c7); }
+  .btn:hover { transform: translateY(-2px); }
+  .recToggle:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+.btn:active { transform: translateY(0); }
+.btn:focus-visible, #main-navigation a:focus-visible, .portfolio-zoom:focus-visible,
+.portfolio-lightbox button:focus-visible {
+  outline: 2px solid var(--blue, #2843c7); outline-offset: 4px;
+}
+/* Screenshot enlargement: overlay buttons do not participate in the grid. */
+.portfolio-zoom-host { position: relative; }
+img.portfolio-zoomable { cursor: zoom-in; }
+.portfolio-zoom {
+  position: absolute; z-index: 2; top: 10px; right: 10px;
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 1px solid #d5deed; border-radius: 9px;
+  background: #fff; color: var(--blue, #2843c7); cursor: zoom-in;
+  box-shadow: 0 2px 6px rgba(16, 24, 40, .08);
+}
+.appScreens .portfolio-zoom[data-slot="0"] { right: calc(50% + 10px); }
+.portfolio-zoom svg, .portfolio-lightbox button svg { width: 18px; height: 18px; }
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-zoom:hover { background: #edf1fc; }
+}
+.portfolio-lightbox {
+  width: min(94vw, 1100px); max-width: 94vw; max-height: 92vh;
+  max-height: 92dvh; padding: 16px; border: 1px solid #e5e7eb;
+  border-radius: 16px; background: #fff; color: var(--ink, #101828);
+  overflow: auto; margin: auto;
+}
+.portfolio-lightbox::backdrop { background: rgba(17, 24, 39, .78); }
+.portfolio-lightbox-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-bottom: 12px; font-size: 15px; font-weight: 650;
+}
+.portfolio-lightbox button {
+  display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0;
+  border-radius: 9px; border: 1px solid #d5deed; background: #fff;
+  color: var(--ink, #101828); cursor: pointer;
+}
+.portfolio-lightbox img {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 75vh;
+  max-height: 75dvh; object-fit: contain; margin: auto;
+}
+.portfolio-lightbox a { display: block; margin-top: 12px; text-align: center; color: var(--blue, #2843c7); font-size: 13px; }
+html.portfolio-lightbox-open { overflow: hidden; }
+/* Smooth recommendation expansion on browsers that support native details animation. */
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  #recommendations .recDetails { interpolate-size: allow-keywords; }
+  #recommendations .recDetails::details-content {
+    height: 0; overflow: clip;
+    transition: height .25s ease, content-visibility .25s allow-discrete;
+  }
+  #recommendations .recDetails[open]::details-content { height: auto; }
+}
+#recommendations .recDetails[open] .recFull { animation: portfolio-fade .22s ease-out; }
+@keyframes portfolio-fade { from { opacity: .7; } to { opacity: 1; } }
+.portfolio-enter { animation: portfolio-enter .35s ease-out both; }
+@keyframes portfolio-enter {
+  from { opacity: .82; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .btn, .valueGrid .card, #how .step, .recCard, .recToggle, .recToggle::after,
+  #recommendations .recDetails::details-content, #recommendations .recFull, .portfolio-enter {
+    animation: none !important; transition: none !important; transform: none !important;
+  }
+}
+/* Hero button arrow animation */
+
+.hero .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero .btn::after {
+  content: "→";
+  display: inline-block;
+  font-size: 1.15em;
+  font-weight: 400;
+  transition: transform 0.25s ease;
+}
+
+.hero .btn:hover::after,
+.hero .btn:focus-visible::after {
+  transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .btn::after {
+    transition: none;
+    transform: none !important;
+  }
+}
+/* Refined image zoom button */
+
+.portfolio-zoom {
+  top: auto;
+  bottom: 12px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.appScreens .portfolio-zoom[data-slot="0"] {
+  left: 25%;
+  right: auto;
+}
+
+.appScreens .portfolio-zoom[data-slot="1"] {
+  left: 75%;
+  right: auto;
+}
+
+/* Prevent overlap with image captions */
+
+.mobileWebIntro .portfolio-zoom,
+.evidence .portfolio-zoom {
+  position: static;
+  transform: none;
+  margin: 10px auto 0;
+}
+/* Active navigation highlight */
+
+#main-navigation a[aria-current="location"] {
+  color: #2843c7 !important;
+  text-decoration: none !important;
+  background: #edf1fc;
+  border-radius: 6px;
+  box-shadow: 0 0 0 6px #edf1fc;
+}
+
+#main-navigation a.pill[aria-current="location"] {
+  border-radius: 999px;
+  box-shadow: none;
+}
+/* Clean image enlargement */
+
+.portfolio-zoom {
+  display: none;
+}
+
+img.portfolio-zoomable {
+  cursor: zoom-in;
+}
+
+img.portfolio-zoomable:focus-visible {
+  outline: 2px solid #2843c7;
+  outline-offset: 4px;
+}
