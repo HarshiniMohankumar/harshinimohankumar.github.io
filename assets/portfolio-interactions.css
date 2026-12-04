@@ -364,3 +364,17 @@ border: 1px solid #e5e9f2;
   }
 
 }
+/* Recognition image — mobile only */
+
+@media (max-width: 700px) {
+
+  .case2 .evidence img.contain {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    padding: 0;
+    border-radius: 12px;
+  }
+
+}
