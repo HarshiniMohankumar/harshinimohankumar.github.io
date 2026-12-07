@@ -377,4 +377,342 @@ border: 1px solid #e5e9f2;
     border-radius: 12px;
   }
 
+}/* Responsive scroll progress indicators */
+
+/* Remove the previous horizontal bar */
+.portfolio-progress {
+  display: none !important;
+}
+
+/* Desktop vertical progress */
+
+.portfolio-vertical-progress {
+  position: fixed;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 26px;
+  z-index: 18;
+  pointer-events: none;
+}
+
+.portfolio-progress-value {
+  color: #2843c7;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.portfolio-progress-track {
+  width: 4px;
+  height: 120px;
+  background: #e5e9f2;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.portfolio-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #2843c7;
+  border-radius: 10px;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+@media (min-width: 1250px) {
+  .portfolio-vertical-progress {
+    right: 18px;
+  }
+}
+
+/* Hide mobile indicator on desktop */
+
+.portfolio-mobile-progress {
+  display: none;
+}
+
+/* Mobile and tablet navigation */
+
+@media (max-width: 900px) {
+
+  .portfolio-vertical-progress {
+    display: none;
+  }
+
+  .portfolio-mobile-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .portfolio-mobile-progress svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .navin .brand {
+    min-width: 0;
+  }
+}
+
+/* Smaller mobile screens */
+
+@media (max-width: 380px) {
+
+  .navin {
+    gap: 8px;
+  }
+
+  .navin .brand {
+    font-size: 12px;
+  }
+
+  .portfolio-mobile-progress {
+    width: 30px;
+    height: 30px;
+  }
+}/* Desktop section milestones */
+
+.portfolio-vertical-progress {
+  display: none !important;
+}
+
+.portfolio-milestones {
+  display: none;
+}
+
+@media (min-width: 901px) {
+
+  .portfolio-milestones {
+    position: fixed;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 28px;
+    z-index: 19;
+  }
+
+  .portfolio-milestone {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 26px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .milestone-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d5dbea;
+    transition: background 0.2s ease;
+  }
+
+  .portfolio-milestone.is-complete .milestone-dot {
+    background: #2843c7;
+  }
+
+  .portfolio-milestone.is-active .milestone-dot {
+    width: 11px;
+    height: 11px;
+    background: #2843c7;
+  }
+
+  .milestone-label {
+    display: none;
+    position: absolute;
+    right: calc(100% + 6px);
+    white-space: nowrap;
+    background: #ffffff;
+    color: #2843c7;
+    border: 1px solid #e5e9f2;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+
+  .portfolio-milestone:hover .milestone-label,
+  .portfolio-milestone:focus-visible .milestone-label {
+    display: block;
+  }
+
+  .portfolio-milestone:focus-visible {
+    outline: 2px solid #2843c7;
+    border-radius: 6px;
+  }
+
+  .milestone-percentage {
+    font-size: 10px;
+    font-weight: 600;
+    color: #2843c7;
+    margin-bottom: 8px;
+  }
+}
+
+/* Show the active section label on wider desktops */
+
+@media (min-width: 1500px) {
+
+  .portfolio-milestones {
+    right: 18px;
+  }
+
+  .portfolio-milestone.is-active .milestone-label {
+    display: block;
+  }
+
+  .milestone-percentage {
+    display: none;
+  }
+}/* Professional journey — travelling light */
+
+/* Remove the original arrowhead */
+.career-journey-track::after {
+  display: none;
+}
+
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+
+  /* Illuminated gradient trail */
+  .career-journey-track.has-travelling-light::before {
+    background:
+      linear-gradient(
+        90deg,
+        #2843c7,
+        #9aa8ff 60%,
+        #ffffff 100%
+      ) left center / var(--career-light-fill, 0px) 100% no-repeat,
+
+      linear-gradient(
+        90deg,
+        #475569,
+        #64748b,
+        #2843c7
+      );
+  }
+
+  /* Travelling white point */
+  .career-journey-track.has-travelling-light::after {
+    display: block;
+    position: absolute;
+    top: 7px;
+    left: var(--career-light-x, 9px);
+    right: auto;
+
+    width: 6px;
+    height: 6px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff;
+
+    transform: translateX(-50%);
+
+    box-shadow:
+      0 0 0 3px rgba(154, 168, 255, 0.25),
+      0 0 12px rgba(154, 168, 255, 0.65);
+
+    z-index: 4;
+    pointer-events: none;
+  }
+
+}/* End the timeline at the final milestone */
+@media (min-width: 1025px) {
+  .career-journey-track::before {
+    right: calc(25% - 27px);
+  }
+}/* Adaptive desktop scroll indicator */
+@media (min-width: 901px) {
+  .portfolio-milestones .on-dark {
+    filter: saturate(0.55) brightness(3);
+  }
+}/* Mobile professional journey — vertical travelling light */
+
+@media (max-width: 600px) {
+
+  .career-journey-track.mobile-career-light::before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: -13px;
+    right: auto;
+    top: var(--mobile-career-start, 8px);
+    width: 2px;
+    height: var(--mobile-career-length, 0px);
+
+    background:
+      linear-gradient(
+        180deg,
+        #2843c7,
+        #9aa8ff 60%,
+        #ffffff
+      ) top center / 100% var(--mobile-career-fill, 0px) no-repeat,
+      linear-gradient(
+        180deg,
+        #475569,
+        #64748b,
+        #2843c7
+      );
+
+    pointer-events: none;
+  }
+
+  .career-journey-track.mobile-career-light .career-dot {
+    display: block;
+    position: absolute;
+    left: -18px;
+    top: 2px;
+    width: 12px;
+    height: 12px;
+    border: 3px solid #1f2937;
+    border-radius: 50%;
+    background: #2843c7;
+    box-shadow: 0 0 0 1px #64748b;
+    z-index: 1;
+  }
+
+  .career-journey-track.mobile-career-light::after {
+    content: "";
+    display: block;
+    position: absolute;
+    left: -12px;
+    right: auto;
+    top: var(--mobile-career-y, 8px);
+    width: 6px;
+    height: 6px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    transform: translate(-50%, -50%);
+    box-shadow:
+      0 0 0 3px rgba(154, 168, 255, 0.25),
+      0 0 10px rgba(154, 168, 255, 0.65);
+    z-index: 4;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .career-journey-track.mobile-career-light::after {
+    display: none;
+  }
 }
