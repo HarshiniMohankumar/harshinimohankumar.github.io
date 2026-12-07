@@ -715,4 +715,37 @@ border: 1px solid #e5e9f2;
   .career-journey-track.mobile-career-light::after {
     display: none;
   }
+}/* Professional journey — five milestones */
+
+@media (min-width: 1025px) {
+  #about .career-journey-track {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  #about .career-journey-track::before {
+    right: calc(20% - 28.2px);
+  }
+}/* Professional credential links */
+
+#about .credential-link {
+  color: #9aa8ff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+#about .credential-link:hover {
+  color: #ffffff;
+}/* Refined About section link colours */
+
+#about .about-feature a,
+#about .passion-video-links a {
+  color: #b8cfee !important;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+#about .about-feature a:hover,
+#about .passion-video-links a:hover {
+  color: #ffffff !important;
 }
