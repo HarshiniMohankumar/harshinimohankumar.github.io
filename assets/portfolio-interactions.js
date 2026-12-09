@@ -68,7 +68,7 @@ if (nav && !document.querySelector('.portfolio-vertical-progress')) {
   const menuToggle = nav.querySelector('.mobile-menu-toggle');
 
   if (menuToggle) {
-    menuToggle.before(mobileProgress);
+    (nav.querySelector('.mobile-cv-link') || menuToggle).before(mobileProgress);
   }
 
   const ring = mobileProgress.querySelector('.mobile-progress-ring');
@@ -270,7 +270,7 @@ img.addEventListener('keydown', event => {
   percentage.textContent = '0%';
   rail.append(percentage);
 
-  const desktop = window.matchMedia('(min-width: 901px)');
+  const desktop = window.matchMedia('(min-width: 1280px) and (hover: hover), (min-width: 1280px) and (pointer: fine), (min-width: 1280px) and (pointer: none), (width > 1440px)');
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   );
@@ -313,6 +313,7 @@ img.addEventListener('keydown', event => {
   });
 
   document.body.append(rail);
+  desktop.addEventListener('change', requestUpdate);
 
   let queued = false;
 
@@ -406,7 +407,7 @@ img.addEventListener('keydown', event => {
 
   if (dots.length < 2) return;
 
-  const desktop = window.matchMedia('(min-width: 1025px)');
+  const desktop = window.matchMedia('(min-width: 1280px) and (hover: hover), (min-width: 1280px) and (pointer: fine), (min-width: 1280px) and (pointer: none), (width > 1440px)');
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   );
@@ -525,7 +526,7 @@ img.addEventListener('keydown', event => {
 
   if (dots.length < 2) return;
 
-  const mobile = window.matchMedia('(max-width: 600px)');
+  const mobile = window.matchMedia('(width < 1280px), (max-width: 1440px) and (hover: none) and (pointer: coarse)');
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   );
@@ -597,6 +598,7 @@ img.addEventListener('keydown', event => {
   window.addEventListener('resize', requestUpdate);
   window.addEventListener('load', requestUpdate);
   reducedMotion.addEventListener('change', requestUpdate);
+  mobile.addEventListener('change', requestUpdate);
 
   requestUpdate();
 })();

@@ -182,7 +182,7 @@ img.portfolio-zoomable:focus-visible {
 }
 /* Mobile layout corrections */
 
-@media (max-width: 700px) {
+@media (width < 1280px), (max-width: 1440px) and (hover: none) and (pointer: coarse) {
 
   /* What I Bring */
 
@@ -229,7 +229,7 @@ img.portfolio-zoomable:focus-visible {
   }
 }/* MOBILE — FINAL LAYOUT REFINEMENTS */
 
-@media (max-width: 700px) {
+@media (width < 1280px), (max-width: 1440px) and (hover: none) and (pointer: coarse) {
 
   /* 1. Compact process cards */
 
@@ -366,7 +366,7 @@ border: 1px solid #e5e9f2;
 }
 /* Recognition image — mobile only */
 
-@media (max-width: 700px) {
+@media (width < 1280px), (max-width: 1440px) and (hover: none) and (pointer: coarse) {
 
   .case2 .evidence img.contain {
     width: 100%;
@@ -439,7 +439,7 @@ border: 1px solid #e5e9f2;
 
 /* Mobile and tablet navigation */
 
-@media (max-width: 900px) {
+@media (width < 1280px), (max-width: 1440px) and (hover: none) and (pointer: coarse) {
 
   .portfolio-vertical-progress {
     display: none;
@@ -492,7 +492,7 @@ border: 1px solid #e5e9f2;
   display: none;
 }
 
-@media (min-width: 901px) {
+@media (min-width: 1280px) and (hover: hover), (min-width: 1280px) and (pointer: fine), (min-width: 1280px) and (pointer: none), (width > 1440px) {
 
   .portfolio-milestones {
     position: fixed;
@@ -591,7 +591,7 @@ border: 1px solid #e5e9f2;
   display: none;
 }
 
-@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1280px) and (hover: hover) and (prefers-reduced-motion: no-preference), (min-width: 1280px) and (pointer: fine) and (prefers-reduced-motion: no-preference), (min-width: 1280px) and (pointer: none) and (prefers-reduced-motion: no-preference), (width > 1440px) and (prefers-reduced-motion: no-preference) {
 
   /* Illuminated gradient trail */
   .career-journey-track.has-travelling-light::before {
@@ -636,18 +636,18 @@ border: 1px solid #e5e9f2;
   }
 
 }/* End the timeline at the final milestone */
-@media (min-width: 1025px) {
+@media (min-width: 1280px) and (hover: hover), (min-width: 1280px) and (pointer: fine), (min-width: 1280px) and (pointer: none), (width > 1440px) {
   .career-journey-track::before {
     right: calc(25% - 27px);
   }
 }/* Adaptive desktop scroll indicator */
-@media (min-width: 901px) {
+@media (min-width: 1280px) and (hover: hover), (min-width: 1280px) and (pointer: fine), (min-width: 1280px) and (pointer: none), (width > 1440px) {
   .portfolio-milestones .on-dark {
     filter: saturate(0.55) brightness(3);
   }
 }/* Mobile professional journey — vertical travelling light */
 
-@media (max-width: 600px) {
+@media (width < 1280px), (max-width: 1440px) and (hover: none) and (pointer: coarse) {
 
   .career-journey-track.mobile-career-light::before {
     content: "";
@@ -711,13 +711,13 @@ border: 1px solid #e5e9f2;
   }
 }
 
-@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+@media (width < 1280px) and (prefers-reduced-motion: reduce), (max-width: 1440px) and (hover: none) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
   .career-journey-track.mobile-career-light::after {
     display: none;
   }
 }/* Professional journey — five milestones */
 
-@media (min-width: 1025px) {
+@media (min-width: 1280px) and (hover: hover), (min-width: 1280px) and (pointer: fine), (min-width: 1280px) and (pointer: none), (width > 1440px) {
   #about .career-journey-track {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     column-gap: 24px;
@@ -754,4 +754,161 @@ border: 1px solid #e5e9f2;
 #main-navigation .nav-cv {
   color: var(--blue);
   white-space: nowrap;
+}/* Mobile header — unified controls */
+
+.mobile-cv-link {
+  display: none;
+}
+
+@media (width < 1280px), (max-width: 1440px) and (hover: none) and (pointer: coarse) {
+
+  .nav .navin {
+    gap: 8px;
+    align-items: center;
+  }
+
+  .navin .brand {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Consistent control dimensions */
+
+  .mobile-cv-link,
+  .portfolio-mobile-progress,
+  .mobile-menu-toggle {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  /* CV download */
+
+  .mobile-cv-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    text-decoration: none;
+  }
+
+  .mobile-cv-link svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .mobile-cv-link:hover {
+    color: var(--blue);
+    background: #edf1fc;
+  }
+
+  /* Circular scroll indicator */
+
+  .portfolio-mobile-progress svg {
+    width: 100%;
+    height: 100%;
+  }
+
+}
+
+/* Smaller mobile screens */
+
+@media (max-width: 380px) {
+
+  .nav .navin {
+    gap: 6px;
+  }
+
+  .mobile-cv-link,
+  .portfolio-mobile-progress,
+  .mobile-menu-toggle {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+}
+/* Mobile header — control order */
+
+@media (width < 1280px), (max-width: 1440px) and (hover: none) and (pointer: coarse) {
+
+  .navin .brand {
+    order: 0;
+  }
+
+  .portfolio-mobile-progress {
+    order: 1;
+  }
+
+  .mobile-cv-link {
+    order: 2;
+  }
+
+  .mobile-menu-toggle {
+    order: 3;
+  }
+
+}
+
+/* Shared compact navigation: phones and tablets */
+@media (width < 1280px), (max-width: 1440px) and (hover: none) and (pointer: coarse) {
+  #main-navigation {
+    max-height: calc(100vh - 68px);
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #main-navigation a[aria-current="location"] {
+    box-shadow: none;
+    padding-inline: 8px;
+  }
+  .mobile-cv-link:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+}
+
+/* Tablet layout — mobile interaction, comfortable reading width */
+@media (width < 1280px) and (min-width: 701px), (max-width: 1440px) and (hover: none) and (pointer: coarse) and (min-width: 701px) {
+  .wrap { max-width: 920px; padding-inline: 32px; }
+  .nav .wrap { max-width: 1180px; }
+  .nav .navin { gap: 12px; }
+  .navin .brand { font-size: 16px; }
+  section { padding-block: 56px; }
+  .heroGrid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero h1 { font-size: clamp(48px, 6vw, 64px); }
+  .hero-visual { width: 100%; max-width: 500px; margin-inline: auto; }
+  .portrait { display: block; margin-inline: auto; }
+  .hero .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero .metric { padding: 24px; min-width: 0; }
+  .hero .metric:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .hero .metric:nth-child(3) { border-left: 0; }
+  .sectionHead { gap: 16px; }
+  .sectionHead h2 { font-size: 40px; }
+  .case h3 { font-size: 44px; }
+  .caseHero, .story, .productShowcase, .evidence,
+  .valueGrid, #about .aboutGrid, #recommendations .recGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .visual { min-height: 0; }
+  .desktopShot, .appShotGroup { height: auto; grid-template-rows: auto auto; }
+  .showcaseMedia, .appScreens { height: auto; }
+  .showcaseMedia img { height: auto; max-height: 520px; }
+  .appScreens { max-width: 620px; width: 100%; margin-inline: auto; }
+  .appScreens img { height: auto; max-height: 560px; }
+  .desktopShot .caption, .appShotGroup .caption { min-height: 0; }
+  .mobileWebIntro img { max-height: 540px; }
+  .case2 .evidence img.contain { max-height: 620px; }
+  .behindProduct .gallery { gap: 16px; }
+  .behindProduct .gallery > img:nth-child(-n+2) { max-height: 520px; object-fit: contain; }
+  #how .process { grid-template-columns: minmax(0, 1fr); }
+  #how .step { padding: 22px; }
+  #about .career-journey-track { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  #contact .connect-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  #contact .connect-panel { max-width: 540px; width: 100%; }
 }
