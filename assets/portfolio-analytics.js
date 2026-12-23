@@ -53,10 +53,10 @@
   panel.hidden = true;
   panel.setAttribute('aria-labelledby', 'portfolio-analytics-title');
   panel.innerHTML = `
-    <h2 id="portfolio-analytics-title">Portfolio analytics</h2>
+    <h2 id="portfolio-analytics-title">Analytics cookies</h2>
     <p>This website uses Google Analytics cookies to measure traffic and engagement.</p>
     <details>
-      <summary>Analytics privacy information</summary>
+      <summary>Privacy details</summary>
       <div class="portfolio-analytics-details">
         <p>Harshini Mohan Kumar uses Google Analytics 4, provided by Google Ireland Limited,
           to understand traffic, page engagement, CV downloads, case-study views and contact-link clicks.
@@ -82,8 +82,8 @@
       </div>
     </details>
     <div class="portfolio-analytics-actions">
-      <button type="button" data-analytics-choice="declined">Decline analytics</button>
-      <button type="button" data-analytics-choice="accepted">Accept analytics</button>
+      <button type="button" data-analytics-choice="declined">Reject</button>
+      <button type="button" data-analytics-choice="accepted">Accept</button>
     </div>
     <button class="portfolio-analytics-close" type="button" hidden>Close settings</button>`;
   document.body.appendChild(panel);
