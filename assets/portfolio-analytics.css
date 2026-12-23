@@ -4,13 +4,19 @@
 .portfolio-analytics-panel [hidden] { display: none !important; }
 .portfolio-analytics-panel {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 10000;
-  width: min(380px, calc(100vw - 32px));
-  max-height: calc(100dvh - 40px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 22px;
+  row-gap: 4px;
+  width: min(720px, calc(100vw - 48px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   overflow: auto;
-  padding: 18px;
+  padding: 16px 18px;
   background: #fff;
   color: #101828;
   border: 1px solid #d5dbe8;
@@ -19,18 +25,30 @@
   font: 13px/1.5 Inter, system-ui, sans-serif;
 }
 .portfolio-analytics-panel h2 {
-  margin: 0 0 8px;
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
   color: #101828;
-  font-size: 17px;
+  font-size: 15px;
   line-height: 1.3;
 }
-.portfolio-analytics-panel p { margin: 8px 0 12px; color: #344054; }
+.portfolio-analytics-panel p { margin: 6px 0 10px; color: #344054; }
+.portfolio-analytics-panel > p { grid-column: 1; grid-row: 2; margin: 0; }
+.portfolio-analytics-panel > details { grid-column: 1; grid-row: 3; min-width: 0; }
 .portfolio-analytics-panel a { color: #2843c7; text-decoration: underline; overflow-wrap: anywhere; }
-.portfolio-analytics-panel summary { cursor: pointer; color: #2843c7; font-weight: 600; }
+.portfolio-analytics-panel summary { cursor: pointer; color: #2843c7; font-weight: 500; }
 .portfolio-analytics-details { margin-top: 12px; }
-.portfolio-analytics-actions { display: flex; gap: 10px; margin-top: 14px; }
+.portfolio-analytics-actions {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: start;
+  display: flex;
+  gap: 8px;
+  padding-top: 12px;
+}
 .portfolio-analytics-actions button {
   flex: 1 1 0;
+  min-width: 82px;
   min-height: 44px;
   padding: 10px 12px;
   border: 1px solid #2843c7;
@@ -42,6 +60,7 @@
   cursor: pointer;
 }
 .portfolio-analytics-close {
+  grid-column: 1 / -1;
   display: block;
   margin-top: 14px;
   padding: 4px 0;
@@ -67,6 +86,25 @@
 .portfolio-analytics-panel button:focus-visible,
 .portfolio-analytics-panel summary:focus-visible,
 .portfolio-analytics-settings:focus-visible { outline: 2px solid #2843c7; outline-offset: 3px; }
-@media (max-width: 520px) {
-  .portfolio-analytics-panel { right: 16px; bottom: 16px; padding: 18px; }
+@media (max-width: 767px) {
+  .portfolio-analytics-panel {
+    display: block;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+    max-height: 75vh;
+    max-height: 75dvh;
+    padding: 16px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+  }
+  .portfolio-analytics-panel h2 { font-size: 16px; }
+  .portfolio-analytics-panel > p { margin: 6px 0 8px; }
+  .portfolio-analytics-actions { margin-top: 12px; padding-top: 0; }
+  .portfolio-analytics-actions button { min-height: 46px; font-size: 14px; }
 }
