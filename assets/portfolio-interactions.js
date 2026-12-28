@@ -253,6 +253,7 @@ img.addEventListener('keydown', event => {
     ['How I work', '#how'],
     ['Recommendations', '#recommendations'],
     ['About', '#about'],
+    ['Articles', '#articles'],
     ['Contact', '#contact']
   ]
     .map(([name, selector]) => ({

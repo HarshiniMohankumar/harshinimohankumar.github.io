@@ -80,3 +80,153 @@
 
 
 #articles {scroll-margin-top: 90px;}
+
+/* Editorial article cover: preserve the entire illustration. */
+.writing-cover.writing-cover-illustrated { padding: 0; overflow: hidden; background: #f2f5fc; }
+.writing-cover-illustrated img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 767px) {
+  .writing-cover.writing-cover-illustrated { min-height: 0; aspect-ratio: 3 / 2; }
+}
+/* Primary editorial CTA */
+#articles .writing-read {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 12px 24px;
+  background: #2843c7;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 180ms ease,
+              box-shadow 180ms ease;
+}
+
+#articles .writing-read:hover {
+  background: #2036a6;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 4px 12px #2843c726;
+}
+
+#articles .writing-read:focus-visible {
+  outline: 2px solid #2843c7;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #articles .writing-read {
+    transition: none;
+  }
+}
+/* Editorial article highlights */
+
+#articles .writing-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin: 0 0 20px;
+}
+
+#articles .writing-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #475467;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+#articles .writing-highlight svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: #2843c7;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 767px) {
+  #articles .writing-highlights {
+    gap: 10px 16px;
+  }
+
+  #articles .writing-highlight {
+    font-size: 12px;
+  }
+}
+/* Articles — balanced zigzag layout */
+
+@media (min-width: 768px) {
+  #articles.writing-section .writing-feature {
+    grid-template-columns: minmax(0, 40fr)
+                           minmax(0, 60fr);
+    align-items: center;
+  }
+
+  #articles.writing-section .writing-cover {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 24px 32px;
+  }
+
+  #articles.writing-section .writing-feature-copy {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    min-width: 0;
+    padding: 32px 40px 32px 24px;
+    text-align: left;
+  }
+}
+/* Articles — mobile layout refinement */
+
+@media (max-width: 767px) {
+
+  #articles.writing-section {
+    padding: 40px 20px;
+  }
+
+  #articles .writing-intro {
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 14px 0 24px;
+  }
+
+  #articles .writing-feature-copy {
+    padding: 24px 22px 0;
+    text-align: left;
+  }
+
+  #articles .writing-feature h3 {
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+  }
+
+  #articles .writing-feature-copy p:not(.writing-meta) {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 16px 0 20px;
+  }
+
+  #articles .writing-highlights {
+    gap: 8px 16px;
+    margin-bottom: 20px;
+  }
+
+  #articles .writing-highlight {
+    font-size: 12px;
+  }
+
+  #articles .writing-cover {
+    padding: 24px 22px;
+  }
+}

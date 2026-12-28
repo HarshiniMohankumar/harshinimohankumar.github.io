@@ -3,21 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>What a Good Product Requirements Document Actually Contains | Harshini Mohan Kumar</title>
-<meta name="description" content="How product documentation shapes decisions, aligns teams and evolves in the age of AI.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>What a Good PRD Actually Contains | Harshini Mohan Kumar</title>
+<meta name="description" content="Explore how a good product requirements document (PRD) supports product decisions, team alignment, creative freedom and AI-assisted product building.">
+<meta name="author" content="Harshini Mohan Kumar">
+<link rel="canonical" href="https://harshinimohankumar.github.io/articles/what-a-good-prd-contains/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What a Good Product Requirements Document Actually Contains">
+<meta property="og:description" content="Explore how a good product requirements document (PRD) supports product decisions, team alignment, creative freedom and AI-assisted product building.">
+<meta property="og:url" content="https://harshinimohankumar.github.io/articles/what-a-good-prd-contains/">
+<meta property="og:site_name" content="Harshini Mohan Kumar">
+<meta property="article:section" content="Product Thinking">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What a Good Product Requirements Document Actually Contains">
+<meta name="twitter:description" content="Explore how a good product requirements document (PRD) supports product decisions, team alignment, creative freedom and AI-assisted product building.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What a Good Product Requirements Document Actually Contains",
+  "description": "Explore how a good product requirements document (PRD) supports product decisions, team alignment, creative freedom and AI-assisted product building.",
+  "url": "https://harshinimohankumar.github.io/articles/what-a-good-prd-contains/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://harshinimohankumar.github.io/articles/what-a-good-prd-contains/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Harshini Mohan Kumar",
+    "url": "https://harshinimohankumar.github.io/"
+  },
+  "inLanguage": "en",
+  "articleSection": "Product Thinking",
+  "keywords": [
+    "Product Management",
+    "Product Strategy",
+    "PRD",
+    "Decision-Making",
+    "AI-Assisted Product Building"
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/design-system/tokens.css">
 <style>@font-face {
   font-family: Inter;
   src: local('Inter');
   font-display: swap;
 }
 :root {
-  --writing-ink: #101828;
-  --writing-muted: #667085;
-  --writing-blue: #2843c7;
-  --writing-sky: #eef4ff;
-  --writing-line: #e5e7eb;
-  --writing-soft: #f7f8fa;
+  --writing-ink: var(--pf-ink, #101828);
+  --writing-muted: var(--pf-muted, #667085);
+  --writing-blue: var(--pf-blue, #2843c7);
+  --writing-sky: var(--pf-sky, #eef4ff);
+  --writing-line: var(--pf-line, #e5e7eb);
+  --writing-soft: var(--pf-soft, #f7f8fa);
 }
 .writing-section,
 .writing-section * { box-sizing: border-box; }
@@ -346,6 +385,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--writing-blue);
 @media (prefers-reduced-motion:reduce) { .milestone-dot { transition:none; } }
 @media print { .article-milestones,.article-mobile-progress,.article-contents { display:none!important; } }
 </style>
+<link rel="stylesheet" href="../../assets/design-system/editorial.css">
 <link rel="stylesheet" href="../../assets/portfolio-analytics.css">
 <script defer src="../../assets/portfolio-analytics.js"></script>
 </head>
@@ -361,11 +401,15 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--writing-blue);
 </header>
 <nav class="article-milestones" aria-label="Article section shortcuts"><div class="article-rail-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="article-progress-value" aria-hidden="true">0%</span></div><a class="article-milestone" href="#start-with-the-problem-not-the-solution" data-article-section="start-with-the-problem-not-the-solution" aria-label="Start with the problem"><span class="milestone-tooltip" aria-hidden="true">Start with the problem</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#the-prd-as-a-tool-for-collaborative-decision-making" data-article-section="the-prd-as-a-tool-for-collaborative-decision-making" aria-label="Collaborative decisions"><span class="milestone-tooltip" aria-hidden="true">Collaborative decisions</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#shared-alignment-and-individual-accountability" data-article-section="shared-alignment-and-individual-accountability" aria-label="Alignment &amp; accountability"><span class="milestone-tooltip" aria-hidden="true">Alignment &amp; accountability</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#what-a-good-prd-contains-and-what-it-leaves-out" data-article-section="what-a-good-prd-contains-and-what-it-leaves-out" aria-label="What belongs in a PRD"><span class="milestone-tooltip" aria-hidden="true">What belongs in a PRD</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#the-prd-as-an-evolving-product-document" data-article-section="the-prd-as-an-evolving-product-document" aria-label="An evolving document"><span class="milestone-tooltip" aria-hidden="true">An evolving document</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#from-product-manager-to-product-builder-the-role-of-the-prd-in-the-ai-era" data-article-section="from-product-manager-to-product-builder-the-role-of-the-prd-in-the-ai-era" aria-label="Product building with AI"><span class="milestone-tooltip" aria-hidden="true">Product building with AI</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#measuring-prd-effectiveness-a-practical-health-check" data-article-section="measuring-prd-effectiveness-a-practical-health-check" aria-label="The PRD health check"><span class="milestone-tooltip" aria-hidden="true">The PRD health check</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#conclusion" data-article-section="conclusion" aria-label="Conclusion"><span class="milestone-tooltip" aria-hidden="true">Conclusion</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#references" data-article-section="references" aria-label="References"><span class="milestone-tooltip" aria-hidden="true">References</span><span class="milestone-dot" aria-hidden="true"></span></a></nav>
 <div class="article-hero">
-  <div class="article-hero-inner">
+  <div class="article-hero-inner pf-editorial-hero">
+    <div class="article-hero-copy">
     <div class="writing-meta"><span>Product thinking</span></div>
     <h1>What a Good Product Requirements Document Actually Contains</h1>
     <p class="article-deck">How product documentation shapes decisions, aligns teams and evolves in the age of AI.</p>
-    <div class="article-byline"><strong>Harshini Mohan Kumar</strong><span>13 min read</span></div>
+    <div class="article-byline"><img class="article-author-photo" src="../../assets/profile.jpg" alt="" width="40" height="40"><div><strong>Harshini Mohan Kumar</strong><span>13 min read</span></div></div>
+    <ul class="article-tags" aria-label="Article topics"><li class="article-tag">Product Management</li><li class="article-tag">Product Strategy</li><li class="article-tag">PRD</li><li class="article-tag">Decision-Making</li><li class="article-tag">AI-Assisted Product Building</li></ul>
+    </div>
+    <div class="article-hero-media prd-hero-motion"><p class="sr-only">User needs, business goals, evidence and perspectives inform collaborative decisions. A living PRD records context, rationale, direction and success criteria, enabling accountability, creative freedom and continuous learning.</p><div class="prd-motion-track"><svg viewBox="0 0 400 350" aria-hidden="true"><defs><linearGradient id="prd-bg" x2="1" y2="1"><stop stop-color="#f8faff"/><stop offset="1" stop-color="#e4ebfc"/></linearGradient><linearGradient id="prd-blue" x2="1" y2="1"><stop stop-color="#5275df"/><stop offset="1" stop-color="#2843c7"/></linearGradient><filter id="prd-shadow"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#2843c7" flood-opacity=".12"/></filter><marker id="prd-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#2843c7"/></marker><g id="prd-users" class="prd-symbol"><circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M17 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5v2"/></g><g id="prd-target" class="prd-symbol"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g><g id="prd-chart" class="prd-symbol"><path d="M3 3v18h18M7 16v-4m5 4V8m5 8V5"/></g><g id="prd-messages" class="prd-symbol"><path d="M3 3h15v11H9l-5 4v-4H3zM20 8h2v13l-4-3h-6M7 7h7M7 10h5"/></g><g id="prd-handshake" class="prd-symbol"><path d="m11 17 2 2a1 1 0 1 0 3-3m-2-2 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4M21 3l1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></g><g id="prd-clipboard" class="prd-symbol"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M11 10h5M11 14h5M11 18h5M8 10h.01M8 14h.01M8 18h.01"/></g><g id="prd-file" class="prd-symbol"><path d="M5 2h10l5 5v15H5zM15 2v6h5M9 12h7M9 16h7"/></g><g id="prd-search" class="prd-symbol"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></g><g id="prd-compass" class="prd-symbol"><circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6z"/></g><g id="prd-usercheck" class="prd-symbol"><circle cx="9" cy="6" r="4"/><path d="M2 22v-3a7 7 0 0 1 13-3m1 3 2 2 5-6"/></g><g id="prd-bulb" class="prd-symbol"><path d="M8 18v-3a7 7 0 1 1 8 0v3M8 18h8m-7 4h6M2 4l2 2m18-2-2 2"/></g><g id="prd-refresh" class="prd-symbol"><path d="M21 10a9 9 0 0 0-15-5L3 8m0-6v6h6M3 14a9 9 0 0 0 15 5l3-3m0 6v-6h-6"/></g></defs><rect x="0" y="0" width="400" height="350" rx="18" fill="url(#prd-bg)" stroke="none"/><g class="prd-inputs"><rect x="20" y="30" width="170" height="60" rx="10" fill="white" stroke="#a9bced"/><rect x="30" y="42" width="36" height="36" rx="9" fill="#eef4ff" stroke="none"/><use href="#prd-users" x="36" y="48" /><text x="75" y="64" font-size="12" fill="#344054" font-weight="600">User needs</text><rect x="210" y="30" width="170" height="60" rx="10" fill="white" stroke="#a9bced"/><rect x="220" y="42" width="36" height="36" rx="9" fill="#eef4ff" stroke="none"/><use href="#prd-target" x="226" y="48" /><text x="265" y="64" font-size="12" fill="#344054" font-weight="600">Business goals</text><rect x="20" y="260" width="170" height="60" rx="10" fill="white" stroke="#a9bced"/><rect x="30" y="272" width="36" height="36" rx="9" fill="#eef4ff" stroke="none"/><use href="#prd-chart" x="36" y="278" /><text x="75" y="294" font-size="12" fill="#344054" font-weight="600">Evidence</text><rect x="210" y="260" width="170" height="60" rx="10" fill="white" stroke="#a9bced"/><rect x="220" y="272" width="36" height="36" rx="9" fill="#eef4ff" stroke="none"/><use href="#prd-messages" x="226" y="278" /><text x="265" y="294" font-size="12" fill="#344054" font-weight="600">Perspectives</text><path d="M105 90Q105 175 200 175M295 90Q295 175 200 175M105 260Q105 175 200 175M295 260Q295 175 200 175" fill="none" stroke="#a3b7eb" stroke-width="1.5" stroke-dasharray="4 5"/></g><g class="prd-decisions" filter="url(#prd-shadow)"><rect x="66" y="105" width="268" height="140" rx="16" fill="white" stroke="#a9bced"/><rect x="178" y="117" width="44" height="44" rx="12" fill="#eef4ff" stroke="none"/><use href="#prd-handshake" x="188" y="127" /><text x="200" y="185" font-size="17" fill="#2843c7" text-anchor="middle" font-weight="700">Collaborative decisions</text><text x="200" y="207" font-size="12" fill="#667085" text-anchor="middle">Evidence · Alternatives · Trade-offs</text><text x="200" y="225" font-size="11" fill="#667085" text-anchor="middle">Decide together</text></g><g class="prd-document" filter="url(#prd-shadow)"><rect x="108" y="58" width="184" height="234" rx="14" fill="#a9bdeb" transform="rotate(6 200 175)"/><rect x="108" y="58" width="184" height="234" rx="14" fill="#d4e0fa" transform="rotate(-5 200 175)"/><rect x="108" y="58" width="184" height="234" rx="14" fill="white" stroke="#a9bced"/><rect x="120" y="70" width="160" height="61" rx="9" fill="url(#prd-blue)" stroke="none"/><use href="#prd-file" x="133" y="83" style="color:white"/><text x="166" y="98" font-size="19" fill="white" font-weight="700">Living PRD</text><text x="166" y="115" font-size="9" fill="#e1e9ff" >Shared understanding</text><use href="#prd-search" transform="translate(129 145) scale(.8)"/><text x="156" y="159" font-size="12" fill="#344054" >Problem &amp; context</text><use href="#prd-clipboard" transform="translate(129 181) scale(.8)"/><text x="156" y="195" font-size="12" fill="#344054" >Decision rationale</text><use href="#prd-compass" transform="translate(129 217) scale(.8)"/><text x="156" y="231" font-size="12" fill="#344054" >Agreed direction</text><use href="#prd-target" transform="translate(129 253) scale(.8)"/><text x="156" y="267" font-size="12" fill="#344054" >Success criteria</text><path d="M128 173h144M128 209h144M128 245h144" stroke="#e4e9f4"/></g><g class="prd-outputs"><path d="M200 156v18M104 190v-16h192v16" stroke="#2843c7" fill="none" stroke-width="1.5"/><rect x="16" y="190" width="176" height="72" rx="10" fill="white" stroke="#a9bced"/><use href="#prd-usercheck" x="28" y="213" /><text x="61" y="221" font-size="12" fill="#2843c7" font-weight="700">Accountability</text><text x="61" y="238" font-size="10" fill="#667085" >Clear ownership</text><rect x="208" y="190" width="176" height="72" rx="10" fill="white" stroke="#a9bced"/><use href="#prd-bulb" x="220" y="213" /><text x="253" y="221" font-size="12" fill="#2843c7" font-weight="700">Creative freedom</text><text x="253" y="238" font-size="10" fill="#667085" >Freedom to solve</text></g><g class="prd-learning"><path d="M104 262v11h192v-11M200 273v10" fill="none" stroke="#8ba4e6"/><rect x="77" y="283" width="246" height="50" rx="10" fill="#eafbf5" stroke="#9bd6c3"/><use href="#prd-refresh" x="91" y="296" style="color:#067647"/><text x="128" y="304" font-size="14" fill="#067647" font-weight="700">Build · Validate · Learn</text><text x="128" y="319" font-size="10" fill="#067647" >Measure meaningful outcomes</text><path class="prd-feedback" d="M323 308H394V88H276" fill="none" stroke="#2843c7" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#prd-arrow)"/><text transform="translate(384 139) rotate(-90)" text-anchor="middle" font-size="9" fill="#2843c7">New evidence</text></g></svg><div class="prd-narration" aria-hidden="true"><span class="prd-n1">Understand the problem.</span><span class="prd-n2">Make informed decisions together.</span><span class="prd-n3">Establish shared direction.</span><span class="prd-n4">Enable ownership and creative freedom.</span><span class="prd-n5">Measure, learn and evolve.</span></div><div class="prd-segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div><button type="button" class="prd-motion-toggle" aria-pressed="false">Pause animation</button></div>
   </div>
 </div>
 <div class="article-layout">
@@ -547,5 +591,6 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
  document.querySelectorAll('.visual').forEach(figure => figureObserver.observe(figure));
 }
 </script>
+<script>(()=>{const hero=document.querySelector('.prd-hero-motion');const button=hero.querySelector('.prd-motion-toggle');button.addEventListener('click',()=>{const paused=hero.classList.toggle('prd-paused');button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Resume animation':'Pause animation';});})();</script>
 </body>
 </html>

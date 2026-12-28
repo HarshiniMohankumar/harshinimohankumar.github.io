@@ -1,0 +1,10 @@
+/* Opt-in classes only; no global resets. */
+.pf-scope{font-family:var(--pf-font);color:var(--pf-ink);line-height:1.55}
+.pf-scope,.pf-scope *{box-sizing:border-box}
+.pf-wrap{max-width:var(--pf-width);margin-inline:auto;padding-inline:var(--pf-gutter)}
+.pf-section{padding-block:var(--pf-section-space);scroll-margin-top:var(--pf-anchor-offset)}
+.pf-heading{font-size:var(--pf-section-size);line-height:1.06;letter-spacing:-.04em;margin:0;overflow-wrap:anywhere}
+.pf-eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:var(--pf-blue)}
+.pf-caption{font-size:var(--pf-caption-size);color:var(--pf-muted)}
+.pf-scope :focus-visible{outline:2px solid var(--pf-blue);outline-offset:4px}
+@media(max-width:560px){.pf-wrap{padding-inline:20px}.pf-heading{font-size:32px}}
