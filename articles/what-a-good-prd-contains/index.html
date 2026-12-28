@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>What a Good Product Requirements Document Actually Contains | Harshini Mohan Kumar</title>
+<meta name="description" content="How product documentation shapes decisions, aligns teams and evolves in the age of AI.">
+<style>@font-face {
+  font-family: Inter;
+  src: local('Inter');
+  font-display: swap;
+}
+:root {
+  --writing-ink: #101828;
+  --writing-muted: #667085;
+  --writing-blue: #2843c7;
+  --writing-sky: #eef4ff;
+  --writing-line: #e5e7eb;
+  --writing-soft: #f7f8fa;
+}
+.writing-section,
+.writing-section * { box-sizing: border-box; }
+.writing-section {
+  padding: clamp(56px, 7vw, 100px) 24px;
+  color: var(--writing-ink);
+  background: #fff;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.writing-wrap { width: min(1180px, 100%); margin: 0 auto; }
+.writing-section-label {
+  margin: 0 0 14px;
+  color: var(--writing-blue);
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.writing-section h2 {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+.writing-intro { max-width: 650px; margin: 16px 0 32px; color: var(--writing-muted); font-size: 18px; line-height: 1.65; }
+.writing-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  overflow: hidden;
+  border: 1px solid var(--writing-line);
+  border-radius: 24px;
+}
+.writing-cover {
+  display: grid;
+  place-items: center;
+  min-height: 340px;
+  padding: 38px;
+  background: var(--writing-sky);
+}
+.writing-paper {
+  width: min(300px, 100%);
+  padding: 26px;
+  background: white;
+  border: 1px solid #d5def6;
+  border-radius: 14px;
+  box-shadow: 0 18px 50px #2843c712;
+}
+.writing-paper-title { margin: 0 0 20px; font-size: 20px; font-weight: 750; color: var(--writing-blue); letter-spacing: -.03em; }
+.writing-paper-layer { padding: 11px 0; border-top: 1px solid var(--writing-line); font-size: 15px; color: #344054; }
+.writing-feature-copy { align-self: center; padding: clamp(24px, 4vw, 44px); }
+.writing-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 16px; color: var(--writing-muted); font-size: 14px; line-height: 1.5; }
+.writing-status { display: inline-block; padding: 4px 9px; border: 1px solid #cbd6f9; border-radius: 6px; background: var(--writing-sky); color: var(--writing-blue); font-size: 13px; font-weight: 600; }
+.writing-feature h3 { margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 750; line-height: 1.2; letter-spacing: -.035em; }
+.writing-feature p:not(.writing-meta) { margin: 16px 0 24px; color: #475467; font-size: 17px; line-height: 1.65; }
+.writing-read { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--writing-blue); font-size: 16px; font-weight: 700; text-decoration: none; }
+.writing-read:hover { text-decoration: underline; text-underline-offset: 4px; }
+.writing-read:focus-visible { outline: 2px solid var(--writing-blue); outline-offset: 5px; }
+@media (max-width: 767px) {
+  .writing-section { padding: 52px 20px; }
+  .writing-feature { grid-template-columns: 1fr; border-radius: 18px; }
+  .writing-cover { min-height: 280px; padding: 28px; }
+  .writing-paper { max-width: 260px; padding: 22px; }
+  .writing-feature-copy { padding: 26px 22px; }
+  .writing-intro { font-size: 17px; margin-bottom: 24px; }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body { margin: 0; color: var(--writing-ink); background: white; font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--writing-blue); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--writing-blue); outline-offset: 4px; }
+.article-topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--writing-line); background: #fffffff5; backdrop-filter: blur(12px); }
+.article-topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; max-width: 1230px; min-height: 76px; margin: auto; padding: 14px 26px; }
+.article-brand { color: var(--writing-ink); font-size: 15px; font-weight: 800; letter-spacing: -.02em; text-transform: uppercase; text-decoration: none; }
+.article-back { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-decoration: none; }
+.article-hero { padding: clamp(42px, 6vw, 80px) 24px 48px; background: linear-gradient(180deg, #fff 20%, #f5f8ff); border-bottom: 1px solid #e6ecfa; }
+.article-hero-inner { width: min(1040px, 100%); margin: auto; }
+.article-hero h1 { max-width: 1000px; margin: 20px 0; font-size: clamp(34px, 5vw, 64px); font-weight: 750; letter-spacing: -.05em; line-height: 1.07; text-wrap: balance; }
+.article-deck { max-width: 760px; margin: 0 0 28px; font-size: clamp(18px, 2vw, 22px); line-height: 1.55; color: #475467; }
+.article-byline { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--writing-muted); font-size: 14px; }
+.article-byline strong { color: var(--writing-ink); font-weight: 650; }
+.article-layout { display: grid; grid-template-columns: 230px minmax(0, 740px); gap: 68px; max-width: 1120px; margin: auto; padding: 52px 28px 80px; }
+.article-copy { min-width: 0; font-size: 18px; line-height: 1.85; }
+.article-copy p { margin: 0 0 22px; }
+.article-copy > p:first-child { font-size: 21px; line-height: 1.7; color: #344054; }
+.article-copy h2 { margin: 64px 0 22px; font-size: clamp(26px, 3vw, 34px); line-height: 1.25; letter-spacing: -.035em; font-weight: 750; }
+.article-copy h3 { margin: 34px 0 16px; font-size: 22px; line-height: 1.4; letter-spacing: -.02em; }
+.article-copy h2:target { color: var(--writing-blue); }
+.article-copy ul, .article-copy ol { padding-left: 26px; margin: 0 0 26px; }
+.article-copy li { margin-bottom: 12px; padding-left: 4px; }
+.article-copy li::marker { color: var(--writing-blue); }
+.article-table-wrap { width: 100%; margin: 30px 0; overflow-x: auto; border: 1px solid #dce3f2; border-radius: 12px; }
+.article-table-wrap:focus-visible { outline: 2px solid var(--writing-blue); outline-offset: 3px; }
+.article-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; text-align: left; }
+.article-table th { padding: 15px 16px; background: var(--writing-sky); color: var(--writing-blue); font-weight: 700; vertical-align: top; }
+.article-table td { padding: 15px 16px; vertical-align: top; border-top: 1px solid #e6eaf2; }
+.article-table td:first-child { color: var(--writing-ink); font-weight: 600; }
+.article-table tr:nth-child(even) td { background: #fafbfe; }
+.article-table td p { margin: 0; }
+.article-table-wide { min-width: 570px; }
+.article-formula { padding: 18px 22px; border-left: 3px solid var(--writing-blue); background: #f5f8ff; border-radius: 0 8px 8px 0; font-size: 17px; }
+.article-reference { font-size: 14px; line-height: 1.7; color: #475467; overflow-wrap: anywhere; }
+.article-reference a { display: block; margin-top: 4px; }
+.article-footer { padding: 30px 24px; border-top: 1px solid var(--writing-line); background: var(--writing-soft); }
+.article-footer-inner { max-width: 1040px; margin: auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--writing-muted); }
+.article-skip { position: absolute; left: 16px; top: -70px; padding: 10px 14px; background: white; z-index: 50; }
+.article-skip:focus { top: 12px; }
+@media (max-width: 1000px) {
+  .article-layout { grid-template-columns: 185px minmax(0, 1fr); gap: 34px; padding-inline: 24px; }
+}
+@media (max-width: 767px) {
+  html { scroll-padding-top: 90px; }
+  .article-topbar-inner { min-height: 66px; padding: 10px 20px; }
+  .article-brand { font-size: 13px; max-width: 160px; }
+  .article-back { font-size: 14px; white-space: nowrap; }
+  .article-hero { padding: 36px 20px 32px; }
+  .article-hero h1 { font-size: clamp(33px, 8.5vw, 46px); line-height: 1.12; }
+  .article-layout { display: block; padding: 24px 20px 48px; }
+  .article-copy { font-size: 17px; line-height: 1.85; }
+  .article-copy > p:first-child { font-size: 19px; }
+  .article-copy h2 { margin-top: 44px; font-size: 27px; }
+  .article-copy h3 { font-size: 21px; }
+  .article-table th, .article-table td { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  .article-topbar, .article-contents, .article-footer, .article-status, .article-skip { display: none; }
+  .article-layout { display: block; max-width: none; padding: 0; }
+  .article-hero { padding: 0 0 24px; background: white; }
+  .article-hero h1 { font-size: 30pt; }
+  .article-copy { font-size: 11pt; line-height: 1.6; }
+  .article-copy h2 { break-after: avoid; margin-top: 30px; }
+  .article-table-wrap { overflow: visible; }
+  .article-table-wide { min-width: 0; }
+  .article-table { font-size: 9pt; }
+  .article-reference { font-size: 9pt; }
+}
+
+/* Responsive editorial figures: all source information remains readable. */
+.visual { --v-blue:#2843c7; --v-ink:#101828; --v-muted:#475467; margin:38px 0 42px; padding:28px; border:1px solid #dfe5f0; border-radius:22px; background:#f7f9fd; font-size:16px; line-height:1.55; overflow:clip; }
+.visual figcaption { margin:0 0 26px; }
+.v-eyebrow { display:block; margin-bottom:8px; color:var(--v-blue); font-size:12px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+.visual figcaption strong { display:block; font-size:25px; line-height:1.2; letter-spacing:-.035em; font-weight:750; }
+.visual h4 { margin:0; font-size:16px; font-weight:700; line-height:1.35; letter-spacing:-.015em; }
+.visual p { margin:10px 0 0; color:var(--v-muted); font-size:16px; line-height:1.6; }
+.v-icon { width:25px; height:25px; flex:none; color:var(--v-blue); }
+.visual .micro-label { display:block; font-size:12px; line-height:1.5; font-weight:650; color:#667085; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.map-needs { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.map-need { padding:22px; background:white; border:1px solid #dfe5f0; border-radius:14px; }
+.map-need .v-icon { margin-bottom:18px; }
+.map-need p { font-size:18px; color:var(--v-ink); line-height:1.45; }
+.map-bridge { height:34px; margin:0 24%; border-inline:1px solid #aebfe8; border-bottom:1px solid #aebfe8; border-radius:0 0 10px 10px; position:relative; }
+.map-bridge i { position:absolute; bottom:-16px; left:50%; height:16px; width:1px; background:#aebfe8; }
+.map-requirement { display:flex; gap:16px; padding:24px; margin-top:15px; background:var(--v-blue); color:white; border-radius:14px; }
+.map-requirement .v-icon { color:white; }
+.map-requirement h4 { color:#e4ebff; font-size:14px; }
+.map-requirement p { color:white; margin-top:9px; }
+.map-proposal { display:flex; align-items:center; gap:16px; margin-top:16px; padding:20px 24px; background:#fff; border:1px dashed #9caee0; border-radius:14px; }
+.map-proposal h4 { color:var(--v-muted); font-size:14px; }
+.map-proposal p { color:var(--v-ink); margin-top:4px; font-size:18px; }
+.visual .decision-track { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; padding:0; gap:24px; }
+.visual .decision-track li { position:relative; margin:0; padding:0; }
+.decision-node { display:grid; place-items:center; width:50px; height:50px; background:#e9efff; border:1px solid #cad6f8; border-radius:50%; margin-bottom:20px; position:relative; z-index:1; }
+.decision-track li:not(:last-child)::after { content:''; position:absolute; top:25px; left:50px; width:calc(100% - 26px); height:1px; background:#b9c9ed; }
+.decision-track p { font-size:15px; }
+.layer-stack { background:white; border:1px solid #dfe5f0; border-radius:14px; overflow:hidden; }
+.context-layer { display:grid; grid-template-columns:135px minmax(0,1fr); }
+.context-layer + .context-layer { border-top:1px solid #dfe5f0; }
+.layer-name { padding:24px 18px; background:#eaf0ff; color:var(--v-blue); }
+.context-layer:nth-child(2) .layer-name { background:#edf2ff; }
+.context-layer:nth-child(3) .layer-name { background:#f0f4ff; }
+.context-layer:nth-child(4) .layer-name { background:#f3f6ff; }
+.layer-name .v-icon { margin-bottom:12px; }
+.layer-content { padding:22px; }
+.visual .layer-question { margin:0; color:var(--v-ink); font-size:17px; font-weight:650; }
+.layer-content p + p { font-size:15px; }
+.visual .lifecycle-path { list-style:none; padding:0; margin:0; }
+.visual .lifecycle-path li { position:relative; display:grid; grid-template-columns:46px minmax(0,1fr); gap:20px; margin:0; padding:0 0 26px; }
+.lifecycle-path li:last-child { padding-bottom:0; }
+.lifecycle-node { position:relative; z-index:1; width:46px; height:46px; border-radius:13px; display:grid; place-items:center; background:white; border:1px solid #cbd6f3; }
+.lifecycle-path li:not(:last-child)::before { content:''; position:absolute; left:22px; top:46px; bottom:0; border-left:1px dashed #a9bbe8; }
+.lifecycle-path h4 { margin-top:2px; }
+.lifecycle-path p { margin-top:6px; }
+.visual .visual-note { padding-top:18px; margin-top:22px; border-top:1px solid #dfe5f0; font-size:14px; color:#667085; }
+.health-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.health-card { display:flex; flex-direction:column; padding:20px; border:1px solid #dfe5f0; border-radius:14px; background:white; }
+.health-heading { display:flex; align-items:center; gap:12px; min-height:40px; }
+.health-card p { margin:16px 0 20px; color:var(--v-ink); }
+.participants { margin-top:auto; padding-top:14px; border-top:1px solid #e8ecf3; font-size:14px; line-height:1.55; color:var(--v-muted); }
+.participants .micro-label { margin-bottom:4px; }
+.rating-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.rating-card { padding:22px; background:white; border:1px solid #dfe5f0; border-radius:14px; }
+.rating-heading { display:flex; align-items:center; gap:10px; }
+.rating-value { margin:20px 0 12px; font-size:42px; line-height:1.1; color:var(--v-blue); font-weight:750; letter-spacing:-.05em; }
+.rating-value .micro-label { margin-top:6px; font-weight:500; letter-spacing:0; }
+.rating-card p { font-size:15px; }
+.rating-yes { background:#f0faf6; border-color:#cfe5db; }
+.rating-yes .v-icon,.rating-yes .rating-value { color:#087950; }
+.rating-partial { background:#fff9ed; border-color:#e9ddc0; }
+.rating-partial .v-icon,.rating-partial .rating-value { color:#886110; }
+.rating-no .v-icon,.rating-no .rating-value { color:#78505a; }
+.rating-na { background:#f1f3f6; border-style:dashed; }
+.rating-na .v-icon,.rating-na .rating-value { color:#667085; }
+.rating-na .rating-value { font-size:29px; line-height:46px; letter-spacing:-.03em; }
+.score-layout { display:grid; grid-template-columns:180px minmax(0,1fr); gap:28px; align-items:start; }
+.score-summary { text-align:center; }
+.score-ring { position:relative; width:148px; height:148px; margin:0 auto 15px; }
+.score-ring svg { width:100%; height:100%; transform:rotate(-90deg); }
+.score-ring circle { fill:none; stroke-width:9; }
+.ring-track { stroke:#e3e9f4; }
+.ring-value { stroke:var(--v-blue); stroke-linecap:round; }
+.score-ring>span { position:absolute; inset:0; display:flex; justify-content:center; align-items:center; gap:1px; font-size:42px; font-weight:750; letter-spacing:-.06em; color:var(--v-blue); }
+.score-ring small { font-size:22px; letter-spacing:0; }
+.score-summary>strong { font-size:15px; }
+.score-summary p { margin-top:5px; font-size:13px; }
+.score-total { display:flex; align-items:center; justify-content:space-between; margin-top:18px; padding:12px 14px; background:#eaf0ff; border-radius:9px; font-size:14px; }
+.score-total strong { color:var(--v-blue); font-size:18px; }
+.visual .score-breakdown { list-style:none; margin:0; padding:0; }
+.visual .score-breakdown li { display:flex; gap:12px; align-items:center; justify-content:space-between; margin:0; padding:12px 0; border-bottom:1px solid #dfe5f0; }
+.visual .score-breakdown li:first-child { padding-top:0; }
+.score-name { font-size:14px; font-weight:650; }
+.score-assessment { display:block; margin-top:3px; font-size:13px; font-weight:400; color:var(--v-muted); }
+.score-points { display:flex; align-items:center; gap:10px; flex:none; }
+.point-blocks { display:flex; gap:4px; }
+.point-blocks i { display:block; width:23px; height:12px; background:#e1e7f2; border-radius:3px; }
+.point-blocks i.filled { background:var(--v-blue); }
+.point-blocks.excluded i { background:repeating-linear-gradient(135deg,#d9dfe9 0 2px,transparent 2px 5px); border:1px solid #bcc6d8; }
+.point-label { width:26px; text-align:right; font-size:14px; color:var(--v-blue); font-weight:700; }
+.is-na .point-label { color:#667085; }
+.visual.reveal-in { animation:figure-enter .55s ease-out both; }
+@keyframes figure-enter { from { opacity:.65; transform:translateY(12px); } to { opacity:1; transform:none; } }
+@media (hover:hover) { .health-card { transition:border-color .2s,box-shadow .2s; } .health-card:hover { border-color:#a6b7e7; box-shadow:0 6px 22px #2843c70a; } }
+@media (min-width:1200px) { .article-layout { grid-template-columns:210px minmax(0,800px); max-width:1180px; gap:62px; } }
+@media (max-width:1000px) and (min-width:768px) { .visual { padding:22px; } .decision-track { gap:16px!important; } .score-layout { grid-template-columns:1fr; } .score-summary { max-width:240px; margin:auto; } .context-layer { grid-template-columns:115px minmax(0,1fr); } .layer-content { padding:18px; } .health-grid { grid-template-columns:1fr; } }
+@media (max-width:600px) {
+ .visual { padding:20px 16px; margin:30px 0 34px; border-radius:17px; }
+ .visual figcaption { margin-bottom:24px; }
+ .visual figcaption strong { font-size:23px; }
+ .map-needs { grid-template-columns:1fr; gap:10px; }
+ .map-need { display:grid; grid-template-columns:26px minmax(0,1fr); column-gap:12px; padding:18px; }
+ .map-need .v-icon { grid-row:1/3; margin:0; }
+ .map-need p { grid-column:2; font-size:17px; margin-top:7px; }
+ .map-bridge { width:1px; height:20px; border:0; margin:0 auto; background:#aebfe8; }
+ .map-bridge i { display:none; }
+ .map-requirement { margin-top:0; padding:20px 17px; gap:12px; }
+ .map-proposal { padding:18px 17px; gap:12px; }
+ .visual .decision-track { display:block; }
+ .visual .decision-track li { display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:16px; padding-bottom:28px; }
+ .visual .decision-track li:last-child { padding-bottom:0; }
+ .decision-node { grid-row:1/3; width:44px; height:44px; margin:0; }
+ .decision-track h4 { margin-top:2px; }
+ .decision-track p { grid-column:2; margin-top:8px; font-size:16px; }
+ .decision-track li:not(:last-child)::after { left:22px; top:44px; bottom:0; width:1px; height:auto; }
+ .context-layer { display:block; }
+ .layer-name { display:flex; align-items:center; gap:12px; padding:14px 18px; }
+ .layer-name .v-icon { margin:0; }
+ .layer-content { padding:18px; }
+ .layer-content p + p { font-size:16px; }
+ .lifecycle-path li { gap:14px!important; }
+ .health-grid,.rating-grid { grid-template-columns:1fr; }
+ .health-card { padding:20px; }
+ .rating-card { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 16px; padding:18px; }
+ .rating-heading { align-self:center; }
+ .rating-value { grid-row:1/3; grid-column:2; margin:0; text-align:right; font-size:36px; }
+ .rating-card p { margin:0; grid-column:1; font-size:15px; }
+ .rating-na { display:block; }
+ .rating-na .rating-value { text-align:left; margin:16px 0 12px; line-height:1.1; }
+ .score-layout { grid-template-columns:1fr; gap:24px; }
+ .score-summary { max-width:240px; margin:auto; }
+ .score-name { font-size:15px; }
+ .score-ring { width:158px; height:158px; }
+ .visual .visual-note { font-size:14px; }
+}
+@media (prefers-reduced-motion:reduce) { .visual.reveal-in { animation:none; } .health-card { transition:none; } }
+@media print { .visual { overflow:visible; break-inside:avoid; box-shadow:none; background:#fff; animation:none!important; } .visual,.visual p { font-size:10pt; } .visual figcaption strong { font-size:16pt; } .article-copy h4 { font-size:11pt; } }
+
+/* Compact contents and homepage-style reading indicators. */
+.article-contents { align-self:start; position:sticky; top:108px; max-height:calc(100dvh - 132px); overflow:auto; font-size:14px; padding:0 2px 6px; }
+.article-contents summary { display:flex; align-items:center; justify-content:space-between; margin:0 0 14px; padding:0 12px; list-style:none; color:#101828; font-size:13px; font-weight:750; line-height:1.5; cursor:default; }
+.article-contents summary::-webkit-details-marker { display:none; }
+.article-contents nav { display:grid; gap:4px; }
+.article-contents nav a { position:relative; display:flex; align-items:center; min-height:40px; padding:9px 12px; border:0; border-radius:7px; color:#667085; text-decoration:none; font-size:14px; line-height:1.4; font-weight:450; }
+.article-contents nav a:hover { background:#f7f8fc; color:#2843c7; }
+.article-contents nav a[aria-current="location"] { background:#eef4ff; color:#2843c7; font-weight:650; }
+.article-contents nav a[aria-current="location"]::before { content:''; position:absolute; left:0; top:10px; bottom:10px; width:3px; border-radius:3px; background:#2843c7; }
+.article-contents nav a.contents-reference { margin-top:12px; padding-top:14px; border-top:1px solid #e5e7eb; border-radius:0 0 7px 7px; }
+.contents-chevron { display:none; }
+.article-mobile-progress { display:none; flex:0 0 42px; width:42px; height:42px; margin-left:auto; }
+.article-mobile-progress svg { width:100%; height:100%; display:block; }
+.article-progress-value { font-variant-numeric:tabular-nums; }
+.article-milestones { position:fixed; right:6px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; align-items:center; width:40px; z-index:19; }
+.article-rail-progress { margin-bottom:8px; color:#2843c7; font-size:11px; font-weight:600; }
+.article-milestone { position:relative; width:36px; height:30px; display:grid; place-items:center; text-decoration:none; border-radius:6px; }
+.milestone-dot { width:7px; height:7px; border-radius:50%; background:#d5d9e3; transition:background .18s ease,transform .18s ease; }
+.article-milestone[aria-current="location"] .milestone-dot { background:#2843c7; transform:scale(1.45); }
+.milestone-tooltip { display:none; position:absolute; right:38px; top:50%; transform:translateY(-50%); white-space:nowrap; padding:7px 11px; background:#fff; color:#2843c7; border:1px solid #e0e6f4; border-radius:7px; box-shadow:0 4px 16px #1018280d; font-size:13px; font-weight:600; line-height:1.4; }
+.article-milestone:hover .milestone-tooltip,.article-milestone:focus-visible .milestone-tooltip { display:block; }
+.article-milestone:hover .milestone-dot { background:#2843c7; }
+@media (min-width:1500px) { .article-milestones { right:18px; } }
+@media (max-width:1279px), (max-width:1440px) and (hover:none) and (pointer:coarse) {
+ .article-milestones { display:none; }
+ .article-mobile-progress { display:block; }
+}
+@media (max-width:1000px) {
+ html { scroll-padding-top:146px; }
+ .article-layout { display:block; max-width:790px; padding:0 24px 48px; }
+ .article-contents { position:sticky; top:76px; z-index:15; padding:0; margin:0 0 28px; max-height:calc(100dvh - 92px); overflow:auto; background:#fffffff7; backdrop-filter:blur(12px); border-bottom:1px solid #e5e7eb; }
+ .article-contents summary { min-height:52px; margin:0; padding:12px 4px; font-size:14px; cursor:pointer; }
+ .article-contents nav { padding:0 4px 12px; }
+ .article-contents nav a { min-height:44px; padding:10px 12px; }
+ .contents-chevron { display:block; width:8px; height:8px; border-right:1.5px solid #667085; border-bottom:1.5px solid #667085; transform:rotate(45deg); margin-right:6px; margin-top:-4px; }
+ details[open] .contents-chevron { transform:rotate(225deg); margin-top:4px; }
+}
+@media (max-width:767px) {
+ .article-topbar-inner { gap:12px; padding:10px 16px; }
+ .article-brand { max-width:155px; font-size:12px; }
+ .article-back { font-size:13px; }
+ .article-contents { top:66px; max-height:calc(100dvh - 82px); }
+ .article-layout { padding:0 20px 48px; }
+ html { scroll-padding-top:136px; }
+}
+@media (max-width:380px) { .article-topbar-inner { gap:8px; } .article-mobile-progress { width:38px; height:38px; flex-basis:38px; } .article-brand { max-width:133px; } }
+@media (prefers-reduced-motion:reduce) { .milestone-dot { transition:none; } }
+@media print { .article-milestones,.article-mobile-progress,.article-contents { display:none!important; } }
+</style>
+<link rel="stylesheet" href="../../assets/portfolio-analytics.css">
+<script defer src="../../assets/portfolio-analytics.js"></script>
+</head>
+<body>
+<a class="article-skip" href="#article-text">Skip to article</a>
+<header class="article-topbar">
+  <div class="article-topbar-inner">
+    <a class="article-brand" href="https://harshinimohankumar.github.io/">Harshini Mohan Kumar</a>
+    <div class="article-mobile-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#e5e9f2" stroke-width="2.5"/><circle class="article-progress-ring" cx="20" cy="20" r="17" fill="none" stroke="#2843c7" stroke-width="2.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 20 20)"/><text class="article-progress-value" x="20" y="23.5" text-anchor="middle" font-size="10" font-weight="600" fill="#2843c7">0%</text></svg>
+</div><a class="article-back" href="../../#articles">Articles</a>
+  </div>
+</header>
+<nav class="article-milestones" aria-label="Article section shortcuts"><div class="article-rail-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="article-progress-value" aria-hidden="true">0%</span></div><a class="article-milestone" href="#start-with-the-problem-not-the-solution" data-article-section="start-with-the-problem-not-the-solution" aria-label="Start with the problem"><span class="milestone-tooltip" aria-hidden="true">Start with the problem</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#the-prd-as-a-tool-for-collaborative-decision-making" data-article-section="the-prd-as-a-tool-for-collaborative-decision-making" aria-label="Collaborative decisions"><span class="milestone-tooltip" aria-hidden="true">Collaborative decisions</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#shared-alignment-and-individual-accountability" data-article-section="shared-alignment-and-individual-accountability" aria-label="Alignment &amp; accountability"><span class="milestone-tooltip" aria-hidden="true">Alignment &amp; accountability</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#what-a-good-prd-contains-and-what-it-leaves-out" data-article-section="what-a-good-prd-contains-and-what-it-leaves-out" aria-label="What belongs in a PRD"><span class="milestone-tooltip" aria-hidden="true">What belongs in a PRD</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#the-prd-as-an-evolving-product-document" data-article-section="the-prd-as-an-evolving-product-document" aria-label="An evolving document"><span class="milestone-tooltip" aria-hidden="true">An evolving document</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#from-product-manager-to-product-builder-the-role-of-the-prd-in-the-ai-era" data-article-section="from-product-manager-to-product-builder-the-role-of-the-prd-in-the-ai-era" aria-label="Product building with AI"><span class="milestone-tooltip" aria-hidden="true">Product building with AI</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#measuring-prd-effectiveness-a-practical-health-check" data-article-section="measuring-prd-effectiveness-a-practical-health-check" aria-label="The PRD health check"><span class="milestone-tooltip" aria-hidden="true">The PRD health check</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#conclusion" data-article-section="conclusion" aria-label="Conclusion"><span class="milestone-tooltip" aria-hidden="true">Conclusion</span><span class="milestone-dot" aria-hidden="true"></span></a><a class="article-milestone" href="#references" data-article-section="references" aria-label="References"><span class="milestone-tooltip" aria-hidden="true">References</span><span class="milestone-dot" aria-hidden="true"></span></a></nav>
+<div class="article-hero">
+  <div class="article-hero-inner">
+    <div class="writing-meta"><span>Product thinking</span></div>
+    <h1>What a Good Product Requirements Document Actually Contains</h1>
+    <p class="article-deck">How product documentation shapes decisions, aligns teams and evolves in the age of AI.</p>
+    <div class="article-byline"><strong>Harshini Mohan Kumar</strong><span>13 min read</span></div>
+  </div>
+</div>
+<div class="article-layout">
+  <aside class="article-contents"><details open><summary>On this page<span class="contents-chevron" aria-hidden="true"></span></summary><nav aria-label="Article contents"><a href="#start-with-the-problem-not-the-solution" data-article-section="start-with-the-problem-not-the-solution">Start with the problem</a><a href="#the-prd-as-a-tool-for-collaborative-decision-making" data-article-section="the-prd-as-a-tool-for-collaborative-decision-making">Collaborative decisions</a><a href="#shared-alignment-and-individual-accountability" data-article-section="shared-alignment-and-individual-accountability">Alignment &amp; accountability</a><a href="#what-a-good-prd-contains-and-what-it-leaves-out" data-article-section="what-a-good-prd-contains-and-what-it-leaves-out">What belongs in a PRD</a><a href="#the-prd-as-an-evolving-product-document" data-article-section="the-prd-as-an-evolving-product-document">An evolving document</a><a href="#from-product-manager-to-product-builder-the-role-of-the-prd-in-the-ai-era" data-article-section="from-product-manager-to-product-builder-the-role-of-the-prd-in-the-ai-era">Product building with AI</a><a href="#measuring-prd-effectiveness-a-practical-health-check" data-article-section="measuring-prd-effectiveness-a-practical-health-check">The PRD health check</a><a href="#conclusion" data-article-section="conclusion">Conclusion</a><a href="#references" data-article-section="references" class="contents-reference">References</a></nav>
+</details></aside>
+  <article class="article-copy" id="article-text"><p>Imagine a team working with a 30-page requirements document. Every feature, user story and acceptance criterion is described. Then the team faces its first major trade-off, and nobody knows what to prioritise or why.</p>
+<p>Is that really a good product requirements document?</p>
+<p>A Product Requirements Document (PRD) defines what a product needs to achieve, the capabilities it must provide and the expectations that guide development (Radigan, n.d.). I believe we should also judge it by how well it helps a team make decisions, agree on a direction and bring the intended product to life.</p>
+<p>If this information already exists in shared, accessible artefacts, the team may not need another standalone PRD. What matters is that agreed requirements, decisions and reasoning are easy to find and revisit.</p>
+<h2 id="start-with-the-problem-not-the-solution">Start with the Problem, Not the Solution</h2>
+<p>Consider a hypothetical marketplace where customers frequently abandon checkout. The team proposes guest checkout. But is registration the real barrier? How significant is the problem for customers and the business, and what outcome would justify investment?</p>
+<figure class="visual v-map" id="visual-problem"><figcaption><span class="v-eyebrow">An illustrative example</span><strong>Separate the need from the solution</strong></figcaption><div class="map-needs"><div class="map-need"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M11 7v5m0 3h.01"/></svg><h4><span data-source-cell="0:0:0">Customer problem</span></h4><p><span data-source-cell="0:0:1">Difficulty completing a booking</span></p></div><div class="map-need"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><h4><span data-source-cell="0:1:0">Business objective</span></h4><p><span data-source-cell="0:1:1">Increase booking completion</span></p></div></div><div class="map-bridge" aria-hidden="true"><i></i></div><div class="map-requirement"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12h8m-8 4h5"/></svg><div><h4><span data-source-cell="0:2:0">Provisional product requirement</span></h4><p><span data-source-cell="0:2:1">Reduce avoidable checkout steps while retaining information needed to fulfil bookings; refine and test after discovery.</span></p></div></div><div class="map-proposal"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 14a7 7 0 1 1 8 0c-1 1-1 2-1 2H9s0-1-1-2Z"/></svg><div><h4><span data-source-cell="0:3:0">Proposed solution</span></h4><p><span data-source-cell="0:3:1">Introduce guest checkout</span></p></div></div></figure>
+<p>Separating the requirement from the proposed solution lets the team explore alternatives. Requirements traceability in systems engineering connects requirements to their originating expectations (NASA, 2023b). Product teams can apply this principle by keeping the link between a customer need and the capability they intend to deliver.</p>
+<p>A mapping study of 105 requirements-engineering studies identified ambiguity, completeness, consistency and correctness as prominent areas of quality research (Montgomery et al., 2022). It examines requirements quality, rather than a specific PRD framework. But clear requirements can still rest on incorrect assumptions. Scrum.org’s Evidence-Based Management framework encourages testing beliefs about product value through experimentation and measurement (Scrum.org, 2024).</p>
+<h2 id="the-prd-as-a-tool-for-collaborative-decision-making">The PRD as a Tool for Collaborative Decision-Making</h2>
+<p>Our marketplace team could introduce guest checkout, move registration later or simplify it. Evaluate the options against customer needs, expected business value, technical feasibility and risks.</p>
+<p>I believe a PRD should give stakeholders enough context, evidence and criteria to make an informed decision together, then record what they decided and why.</p>
+<p>NASA’s systems engineering guidance describes evaluating alternatives, considering uncertainties and recording the rationale behind significant decisions (NASA, 2023a). Adapted proportionately to product development, this gives us three roles for the PRD:</p>
+<figure class="visual v-decisions" id="visual-decisions"><figcaption><span class="v-eyebrow">Role of the PRD</span><strong>Support the whole decision</strong></figcaption><ol class="decision-track"><li><span class="decision-node"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span><h4><span data-source-cell="1:0:0">Before the decision</span></h4><p><span data-source-cell="1:0:1">Establish the problem, objectives, evidence, options, constraints and criteria.</span></p></li><li><span class="decision-node"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 6h14M5 6l-4 8h8L5 6Zm14 0-4 8h8l-4-8ZM7 21h10"/></svg></span><h4><span data-source-cell="1:1:0">During the decision</span></h4><p><span data-source-cell="1:1:1">Provide a shared reference for comparing alternatives, challenging assumptions and evaluating trade-offs.</span></p></li><li><span class="decision-node"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M8 14l3 3 5-6"/></svg></span><h4><span data-source-cell="1:2:0">After the decision</span></h4><p><span data-source-cell="1:2:1">Document the agreed direction, rationale, decision owner, commitments, unresolved concerns and conditions for reconsidering it.</span></p></li></ol></figure>
+<p>Research on design rationale explores how structured justification and evidence explain engineering design choices (Mirabito et al., 2024). Suppose customer feedback in our hypothetical marketplace suggests registration creates friction. Simplifying registration might retain account benefits but leave a barrier. If guest checkout is feasible and preserves essential booking information, the team agrees to test it because it removes the suspected friction. The PM records the decision and rationale; relevant owners confirm their commitments. Revisit the decision if validation points to a different barrier.</p>
+<p>Match documentation effort to the significance and uncertainty of the decision. Record significant decisions and unresolved objections in the PRD or a linked log. Documentation supports discussion and specialist judgment; it does not replace them.</p>
+<h2 id="shared-alignment-and-individual-accountability">Shared Alignment and Individual Accountability</h2>
+<p>We may all be reading the same requirements and still be imagining different outcomes.</p>
+<p>In a qualitative study of 24 practitioners across 12 Swedish IT companies, 19 reported at least one of these requirements challenges: ambiguity, incompleteness or inconsistency (Franch et al., 2023). The findings describe that sample, not all product teams. They illustrate why sharing a document does not establish shared understanding.</p>
+<p>I believe product decisions should be made collaboratively. Each specialist should contribute their expertise, question assumptions and influence the direction. Once the team agrees, everyone should commit to that direction and take responsibility within their domain.</p>
+<p>In our marketplace, product might own outcomes and direction; design, usability; engineering, implementation and reliability; business stakeholders, commercial and operational readiness; and quality assurance, test and validation support. Responsibilities vary by team. Product quality remains a shared responsibility.</p>
+<p>Collaboration does not require unanimous agreement. The team needs clear decision authority and escalation arrangements. The Scrum Guide distinguishes professional accountabilities, including Product Owner accountability for backlog management and developer discretion over implementation (Schwaber and Sutherland, 2020). If the team cannot agree, the designated decision owner resolves or escalates the issue, with outstanding concerns documented.</p>
+<p>Everyone should understand what the team is trying to achieve, why it chose that direction and what they are accountable for delivering.</p>
+<h2 id="what-a-good-prd-contains-and-what-it-leaves-out">What a Good PRD Contains and What It Leaves Out</h2>
+<p>How much detail is enough? A PRD should guide decisions without unnecessarily restricting specialists. Atlassian’s practitioner guidance includes goals, assumptions, requirements, questions and exclusions, and emphasises shared understanding (Radigan, n.d.). Building on research, practice guidance and my product perspective, I propose four layers. This structure and the Health Check below are not proven formulas for better commercial results.</p>
+<figure class="visual v-layers" id="visual-layers"><figcaption><span class="v-eyebrow">What belongs in a PRD</span><strong>Four layers of useful context</strong></figcaption><div class="layer-stack"><section class="context-layer"><div class="layer-name"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg><h4><span data-source-cell="2:0:0">Intent</span></h4></div><div class="layer-content"><p class="layer-question"><span data-source-cell="2:0:1">Why are we building it?</span></p><p><span data-source-cell="2:0:2">Customer problem and evidence, objectives, success metrics, baseline, target and review period (where known)</span></p></div></section><section class="context-layer"><div class="layer-name"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 6h14M5 6l-4 8h8L5 6Zm14 0-4 8h8l-4-8ZM7 21h10"/></svg><h4><span data-source-cell="2:1:0">Judgment</span></h4></div><div class="layer-content"><p class="layer-question"><span data-source-cell="2:1:1">What decisions need to be made?</span></p><p><span data-source-cell="2:1:2">Alternatives, priorities, assumptions, open questions, trade-offs, decision owner and rationale</span></p></div></section><section class="context-layer"><div class="layer-name"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg><h4><span data-source-cell="2:2:0">Execution</span></h4></div><div class="layer-content"><p class="layer-question"><span data-source-cell="2:2:1">What needs to be delivered?</span></p><p><span data-source-cell="2:2:2">Scope and non-goals, requirements, priorities, dependencies, responsibilities, relevant quality constraints and testable acceptance criteria</span></p></div></section><section class="context-layer"><div class="layer-name"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8a9 9 0 0 0-15-3L2 8m0-5v5h5m-3 8a9 9 0 0 0 15 3l3-3m0 5v-5h-5"/></svg><h4><span data-source-cell="2:3:0">Learning</span></h4></div><div class="layer-content"><p class="layer-question"><span data-source-cell="2:3:1">What have we learnt?</span></p><p><span data-source-cell="2:3:2">Customer feedback, validation results, outcome measurements, revised assumptions and review triggers</span></p></div></section></div></figure>
+<p>Suppose our team agrees to test guest checkout. Compare prescribing where a button must appear with requiring customers to complete a booking without creating an account beforehand. Testable acceptance criteria could establish that an eligible customer can book without an account and receives a confirmation after a successful booking.</p>
+<p>The second approach communicates what the product needs to enable, leaving designers and engineers room to decide how. Constraints may still be necessary for standards, dependencies or risks, such as accessibility or reliability. Link detailed specifications and prototypes instead of repeating them; record unknown targets or constraints as open questions.</p>
+<p>Start with the detail the next meaningful decision requires. Include information that helps the team decide, deliver or manage a meaningful risk.</p>
+<h2 id="the-prd-as-an-evolving-product-document">The PRD as an Evolving Product Document</h2>
+<p>As teams speak to customers, test assumptions and discover constraints, their understanding may change. The Agile Manifesto recognises documentation’s value while prioritising working software, collaboration and responsiveness to change (Beck et al., 2001). Teresa Torres advocates continuous customer contact and assumption testing in pursuit of a desired outcome (Torres, 2023). Neither the Agile Manifesto nor the Scrum Guide requires a PRD as a specific artefact (Beck et al., 2001; Schwaber and Sutherland, 2020).</p>
+<p>I see a PRD serving two purposes: helping the team work through discovery and capturing the requirements and decisions that emerge. Its purpose and detail evolve as the team learns.</p>
+<figure class="visual v-lifecycle" id="visual-lifecycle"><figcaption><span class="v-eyebrow">Purpose across development</span><strong>The PRD evolves with the product</strong></figcaption><ol class="lifecycle-path"><li><span class="lifecycle-node"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M11 7v5m0 3h.01"/></svg></span><div><h4><span data-source-cell="3:0:0">Discovery</span></h4><p><span data-source-cell="3:0:1">Explore customer problems, opportunities, assumptions and unresolved questions.</span></p></div></li><li><span class="lifecycle-node"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 6h14M5 6l-4 8h8L5 6Zm14 0-4 8h8l-4-8ZM7 21h10"/></svg></span><div><h4><span data-source-cell="3:1:0">Definition</span></h4><p><span data-source-cell="3:1:1">Evaluate alternatives, establish direction and document agreed decisions.</span></p></div></li><li><span class="lifecycle-node"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg></span><div><h4><span data-source-cell="3:2:0">Development</span></h4><p><span data-source-cell="3:2:1">Communicate requirements, constraints, responsibilities and behaviour.</span></p></div></li><li><span class="lifecycle-node"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5c3-3 7-3 7-3s0 4-3 7l-7 7-5-5 8-6ZM6 11H2l4-5h6m-1 10v6l5-4v-6M3 16l-1 6 6-2"/><circle cx="16" cy="7" r="1"/></svg></span><div><h4><span data-source-cell="3:3:0">Validation and launch</span></h4><p><span data-source-cell="3:3:1">Check agreed requirements and support release-readiness evaluation.</span></p></div></li><li><span class="lifecycle-node"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8a9 9 0 0 0-15-3L2 8m0-5v5h5m-3 8a9 9 0 0 0 15 3l3-3m0 5v-5h-5"/></svg></span><div><h4><span data-source-cell="3:4:0">Post-launch learning</span></h4><p><span data-source-cell="3:4:1">Assess outcomes, revisit assumptions and identify improvements.</span></p></div></li></ol><p class="visual-note">These activities can overlap.</p></figure>
+<p>These activities can overlap. Suppose further research reveals unclear cancellation conditions, rather than registration, are the main barrier. Should we continue building guest checkout simply because that is what the PRD says?</p>
+<p>Reassess priorities. The PM or designated document owner should record significant changes and their rationale, assess the impact on commitments, identify linked requirements or acceptance criteria needing updates and notify affected owners. Keep earlier decisions accessible without preventing the team from acting on new evidence.</p>
+<h2 id="from-product-manager-to-product-builder-the-role-of-the-prd-in-the-ai-era">From Product Manager to Product Builder: The Role of the PRD in the AI Era</h2>
+<p>I believe AI does not change the fundamental value of a product manager. Understanding customers, identifying problems worth solving, evaluating opportunities and making informed product decisions remain essential. What is changing is what a product manager can do with those decisions.</p>
+<p>AI-assisted development offers PMs greater ownership from choosing which problems to solve to building, launching and improving products. As the role evolves towards product builder, I see three potential advantages:</p>
+<ul><li>Execution accuracy: Bringing solutions to life in closer alignment with the intended requirements.</li>
+<li>Execution speed: Reducing the time between an idea, a working solution and its validation.</li>
+<li>Execution autonomy: Reducing unnecessary dependencies and bottlenecks.</li>
+</ul>
+<p>Experienced teams draw on shared knowledge and past discussions. My view is that AI-assisted building often needs more explicit requirements and context, depending on the team, tool and task. GitHub’s Copilot cloud-agent guidance recommends clear coding task scope, acceptance criteria and relevant implementation context (GitHub, n.d.), rather than a universal PRD standard.</p>
+<p>For guest checkout, an AI-assisted build may need explicit information about the customer journey, required information, payment behaviour, confirmation, errors, constraints and acceptance criteria. A human team may draw on earlier discussions and existing designs. Linked documents and designs can supply context without lengthening the PRD.</p>
+<p>AI does not always make development faster. In METR’s 2025 study of 16 experienced open-source developers and 246 real tasks, tasks took 19% longer with the AI tools tested. Its February 2026 update suggested possible acceleration with newer tools, but limitations in recruitment, task selection and measurement made the magnitude uncertain (Becker et al., 2025; Becker et al., 2026). These developer studies do not establish productivity effects for PMs or guarantee accuracy, speed or autonomy.</p>
+<p>A working prototype is not a production-ready product. Check what the AI-assisted build actually does against agreed acceptance criteria, and involve relevant specialists before release. Evaluate delivery speed across review, testing and rework, not just prototype creation. Human judgment remains essential.</p>
+<h2 id="measuring-prd-effectiveness-a-practical-health-check">Measuring PRD Effectiveness: A Practical Health Check</h2>
+<p>How do we know whether a PRD helps a team make decisions, agree on a direction and deliver what was agreed? I propose a simple PRD Health Check based on six dimensions.</p>
+<figure class="visual v-health" id="visual-health"><figcaption><span class="v-eyebrow">A practical health check</span><strong>Six dimensions to discuss together</strong></figcaption><div class="health-grid"><section class="health-card"><div class="health-heading"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><h4><span data-source-cell="4:0:0">Clarity</span></h4></div><p><span data-source-cell="4:0:1">Does everyone understand what we are building and why?</span></p><div class="participants"><span class="micro-label">Primary participants</span><span data-source-cell="4:0:2">Relevant stakeholders</span></div></section><section class="health-card"><div class="health-heading"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 6h14M5 6l-4 8h8L5 6Zm14 0-4 8h8l-4-8ZM7 21h10"/></svg><h4><span data-source-cell="4:1:0">Decision quality</span></h4></div><p><span data-source-cell="4:1:1">Are significant decisions supported by evidence and documented reasoning?</span></p><div class="participants"><span class="micro-label">Primary participants</span><span data-source-cell="4:1:2">Decision-making stakeholders</span></div></section><section class="health-card"><div class="health-heading"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10 8-3 7m7-7 3 7M8 18h8"/></svg><h4><span data-source-cell="4:2:0">Alignment</span></h4></div><p><span data-source-cell="4:2:1">Is the team committed to the agreed direction?</span></p><div class="participants"><span class="micro-label">Primary participants</span><span data-source-cell="4:2:2">Relevant stakeholders</span></div></section><section class="health-card"><div class="health-heading"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 12-12 4 4L7 21H3v-4Zm10-10 4 4M17 3l2-2 4 4-2 2"/></svg><h4><span data-source-cell="4:3:0">Creative freedom</span></h4></div><p><span data-source-cell="4:3:1">Do specialists have sufficient freedom to develop solutions?</span></p><div class="participants"><span class="micro-label">Primary participants</span><span data-source-cell="4:3:2">Designers, engineers and other specialists</span></div></section><section class="health-card"><div class="health-heading"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><h4><span data-source-cell="4:4:0">Execution accuracy</span></h4></div><p><span data-source-cell="4:4:1">Does the delivered solution meet agreed requirements?</span></p><div class="participants"><span class="micro-label">Primary participants</span><span data-source-cell="4:4:2">Product, engineering and QA support</span></div></section><section class="health-card"><div class="health-heading"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8a9 9 0 0 0-15-3L2 8m0-5v5h5m-3 8a9 9 0 0 0 15 3l3-3m0 5v-5h-5"/></svg><h4><span data-source-cell="4:5:0">Adaptability</span></h4></div><p><span data-source-cell="4:5:1">Have we incorporated relevant new learning?</span></p><div class="participants"><span class="micro-label">Primary participants</span><span data-source-cell="4:5:2">Product and relevant specialists</span></div></section></div></figure>
+<h3 id="how-to-conduct-the-assessment">How to conduct the assessment</h3>
+<p>The PM facilitates; the team evaluates the PRD together. Add the questions to the existing PRD or collaboration tool rather than creating a separate review process.</p>
+<ol><li>Share the questions with relevant owners and stakeholders.</li>
+<li>Ask for independent responses in the shared checklist: Yes, Partially, No or Not Applicable. Request a brief reason when a concern is identified.</li>
+<li>Where a rating is unclear, ask for one supporting example: an owner explaining the intended outcome, a decision record or acceptance-test evidence.</li>
+<li>Discuss differing views and missing evidence with relevant domain owners in an existing meeting or retrospective.</li>
+<li>Record the agreed assessment, reason, improvement, owner and review point in the PRD.</li>
+</ol>
+<p>A shared checklist is the default. A short survey may suit larger or distributed teams; a sensitive concern may need a direct conversation.</p>
+<p>How does the PM arrive at a verdict? It is not a majority vote. Imagine the PM and engineer think the PRD allows enough creative freedom, but the designer identifies unnecessary layout restrictions. Discuss the evidence and record: Creative freedom: Partially; reason: layout restrictions; action: remove them; owners: PM and designer; review point: next requirements review. If the team cannot agree, record the concern as unresolved.</p>
+<h3 id="when-to-conduct-it">When to conduct it</h3>
+<p>Before development, focus on clarity, decision quality and alignment. As the team builds, revisit creative freedom and adaptability. During validation or before launch, check execution accuracy against agreed requirements and test evidence. Revisit any dimension when relevant evidence or decisions change.</p>
+<h3 id="an-optional-simple-score">An optional, simple score</h3>
+<p>During the PRD Health Check, the PM and relevant stakeholders collectively agree on a rating for each of the six dimensions.</p>
+<figure class="visual v-ratings" id="visual-ratings"><figcaption><span class="v-eyebrow">An optional, simple score</span><strong>Give each rating a clear meaning</strong></figcaption><div class="rating-grid"><section class="rating-card rating-yes"><div class="rating-heading"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><h4><span data-source-cell="5:0:0">Yes</span></h4></div><div class="rating-value"><span data-source-cell="5:0:1">2</span><span class="micro-label">Score</span></div><p><span data-source-cell="5:0:2">The expectation is met.</span></p></section><section class="rating-card rating-partial"><div class="rating-heading"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none" opacity=".2"/></svg><h4><span data-source-cell="5:1:0">Partially</span></h4></div><div class="rating-value"><span data-source-cell="5:1:1">1</span><span class="micro-label">Score</span></div><p><span data-source-cell="5:1:2">The expectation is partly met, but improvement is needed.</span></p></section><section class="rating-card rating-no"><div class="rating-heading"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg><h4><span data-source-cell="5:2:0">No</span></h4></div><div class="rating-value"><span data-source-cell="5:2:1">0</span><span class="micro-label">Score</span></div><p><span data-source-cell="5:2:2">The expectation is not met.</span></p></section><section class="rating-card rating-na"><div class="rating-heading"><svg class="v-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg><h4><span data-source-cell="5:3:0">Not applicable (N/A)</span></h4></div><div class="rating-value"><span data-source-cell="5:3:1">Excluded</span><span class="micro-label">From the score</span></div><p><span data-source-cell="5:3:2">The dimension is not relevant or cannot yet be assessed at the current stage of development.</span></p></section></div></figure>
+<p class="article-formula">Step 1: Add the scores.</p>
+<p class="article-formula">Step 2: Calculate the maximum possible score.<br>Maximum score = Number of applicable dimensions × 2</p>
+<p class="article-formula">Step 3: Calculate the PRD Health Score.<br>PRD Health Score = (Total score ÷ Maximum score) × 100</p>
+<p>In this hypothetical example, the product has not yet been built, so execution accuracy is not applicable at this stage.</p>
+<figure class="visual v-example" id="visual-score"><figcaption><span class="v-eyebrow">Hypothetical example</span><strong>Read the gaps behind the score</strong></figcaption><div class="score-layout"><div class="score-summary"><div class="score-ring" role="img" aria-label="PRD Health Score: 70 percent, 7 out of 10 points"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="50"/><circle class="ring-value" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="70 30"/></svg><span>70<small>%</small></span></div><strong>PRD Health Score</strong><p>5 of 6 dimensions assessed</p><div class="score-total"><span data-source-cell="6:6:0">Total</span><strong><span data-source-cell="6:6:2">7/10</span></strong></div></div><ul class="score-breakdown"><li class=""><div class="score-name"><span data-source-cell="6:0:0">Clarity</span><span class="score-assessment"><span data-source-cell="6:0:1">Yes</span></span></div><div class="score-points"><span class="point-blocks " aria-hidden="true"><i class="filled"></i><i class="filled"></i></span><span class="point-label"><span data-source-cell="6:0:2">2</span><span class="sr-only"> points</span></span></div></li><li class=""><div class="score-name"><span data-source-cell="6:1:0">Decision quality</span><span class="score-assessment"><span data-source-cell="6:1:1">Yes</span></span></div><div class="score-points"><span class="point-blocks " aria-hidden="true"><i class="filled"></i><i class="filled"></i></span><span class="point-label"><span data-source-cell="6:1:2">2</span><span class="sr-only"> points</span></span></div></li><li class=""><div class="score-name"><span data-source-cell="6:2:0">Alignment</span><span class="score-assessment"><span data-source-cell="6:2:1">Yes</span></span></div><div class="score-points"><span class="point-blocks " aria-hidden="true"><i class="filled"></i><i class="filled"></i></span><span class="point-label"><span data-source-cell="6:2:2">2</span><span class="sr-only"> points</span></span></div></li><li class=""><div class="score-name"><span data-source-cell="6:3:0">Creative freedom</span><span class="score-assessment"><span data-source-cell="6:3:1">Partially</span></span></div><div class="score-points"><span class="point-blocks " aria-hidden="true"><i class="filled"></i><i class=""></i></span><span class="point-label"><span data-source-cell="6:3:2">1</span><span class="sr-only"> points</span></span></div></li><li class="is-na"><div class="score-name"><span data-source-cell="6:4:0">Execution accuracy</span><span class="score-assessment"><span data-source-cell="6:4:1">Not applicable</span></span></div><div class="score-points"><span class="point-blocks excluded" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="point-label"><span data-source-cell="6:4:2">N/A</span><span class="sr-only"> points</span></span></div></li><li class=""><div class="score-name"><span data-source-cell="6:5:0">Adaptability</span><span class="score-assessment"><span data-source-cell="6:5:1">No</span></span></div><div class="score-points"><span class="point-blocks " aria-hidden="true"><i class=""></i><i class=""></i></span><span class="point-label"><span data-source-cell="6:5:2">0</span><span class="sr-only"> points</span></span></div></li></ul></div><p class="visual-note">A proposed qualitative diagnostic, not a measure of product success.</p></figure>
+<p class="article-formula">PRD Health Score = (7 ÷ 10) × 100 = 70% (5 of 6 dimensions assessed).</p>
+<p>Creative freedom and adaptability require attention. If stakeholders disagree on a rating or lack sufficient evidence for an applicable dimension, leave it pending. Calculate the overall score once outstanding ratings are resolved. If no dimensions apply, skip the score.</p>
+<p>The purpose of the score is not to achieve 100%, but to identify gaps, agree on improvement actions and strengthen the effectiveness of the PRD. Record the date, stage, applicable dimensions and actions, and agree who owns each action. Compare scores only when scope and applicable dimensions are comparable. Equal weighting is for simplicity, not a validated benchmark.</p>
+<p>The Health Check is a proposed qualitative diagnostic, not a scientifically validated measurement instrument. Documented reasoning can indicate decision discipline, but does not prove a decision was correct. Flag critical unmet requirements, disagreements and unresolved risks regardless of score.</p>
+<p>A high score is not a measure of product success and cannot replace product validation. A team can deliver every agreed requirement accurately and still miss its customer or business outcome. Measure actual outcomes independently against agreed product success measures.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The effectiveness of a Product Requirements Document should not be judged by its length, the number of requirements it contains or the level of detail it provides. It should be judged by what it enables a team to achieve.</p>
+<p>A good PRD connects customer problems and business objectives to informed decisions and meaningful execution. It creates a shared understanding of why a product is being built, what the team has collectively agreed upon and what each individual is accountable for. At the same time, it gives specialists the freedom to apply their expertise rather than prescribing every aspect of the solution.</p>
+<p>As product development becomes increasingly AI-assisted, the ability to translate product intent into a working solution may become faster and more accessible. However, identifying worthwhile problems, making sound decisions, communicating requirements and evaluating whether the delivered solution creates meaningful value remain fundamental to product management.</p>
+<p>A PRD must therefore evolve alongside the product, reflecting new evidence, changing assumptions and the decisions that emerge throughout its development. Its effectiveness ultimately depends on whether it helps the team move from uncertainty to shared understanding, and from shared understanding to meaningful outcomes.</p>
+<p>The question is not simply whether we have written a good PRD. It is whether we have created the conditions for the team to build the right product, together.</p>
+<h2 id="references">References</h2>
+<p class="article-reference">Beck, K. et al. (2001). Manifesto for Agile Software Development. <a href="https://agilemanifesto.org/" target="_blank" rel="noopener noreferrer">https://agilemanifesto.org/</a> (accessed 23 December 2026).</p>
+<p class="article-reference">Becker, J., Rush, N., Barnes, B. and Rein, D. (2025, 10 July). Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity. METR. <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener noreferrer">https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/</a></p>
+<p class="article-reference">Becker, J., Rush, N., Cunningham, T., Rein, D. and Mahamud, K. (2026, 24 February). We are Changing our Developer Productivity Experiment Design. METR. <a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener noreferrer">https://metr.org/blog/2026-02-24-uplift-update/</a></p>
+<p class="article-reference">Franch, X., Palomares, C., Quer, C., Chatzipetrou, P. and Gorschek, T. (2023). The state-of-practice in requirements specification: an extended interview study at 12 companies. Requirements Engineering, 28, 377–409. <a href="https://doi.org/10.1007/s00766-023-00399-7" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s00766-023-00399-7</a></p>
+<p class="article-reference">GitHub. (n.d.). Best practices for using GitHub Copilot to work on tasks. GitHub Enterprise Cloud Docs. <a href="https://docs.github.com/en/enterprise-cloud@latest/copilot/tutorials/cloud-agent/get-the-best-results" target="_blank" rel="noopener noreferrer">https://docs.github.com/en/enterprise-cloud@latest/copilot/tutorials/cloud-agent/get-the-best-results</a> (accessed 23 December 2026).</p>
+<p class="article-reference">Mirabito, Y., Tchatchouang Kayo, M. A. and Goucher-Lambert, K. (2024). Feature, specification and evidence framework for communicating design rationale. Design Science, 10, e20. <a href="https://doi.org/10.1017/dsj.2024.19" target="_blank" rel="noopener noreferrer">https://doi.org/10.1017/dsj.2024.19</a></p>
+<p class="article-reference">Montgomery, L., Fucci, D., Bouraffa, A., Scholz, L. and Maalej, W. (2022). Empirical research on requirements quality: a systematic mapping study. Requirements Engineering, 27, 183–209. Corrected version. <a href="https://doi.org/10.1007/s00766-021-00367-z" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s00766-021-00367-z</a></p>
+<p class="article-reference">NASA. (2023a, 26 July, last updated). 6.8 Decision Analysis. Systems Engineering Handbook, §§6.8.1.2–6.8.1.3.1. <a href="https://www.nasa.gov/reference/6-8-decision-analysis/" target="_blank" rel="noopener noreferrer">https://www.nasa.gov/reference/6-8-decision-analysis/</a> (accessed 23 December 2026).</p>
+<p class="article-reference">NASA. (2023b, 26 July, last updated). 6.2 Requirements Management. Systems Engineering Handbook, §6.2.1.2.3. <a href="https://www.nasa.gov/reference/6-2-requirements-management/" target="_blank" rel="noopener noreferrer">https://www.nasa.gov/reference/6-2-requirements-management/</a> (accessed 23 December 2026).</p>
+<p class="article-reference">Radigan, D. (n.d.). How to create a product requirements document (PRD). Atlassian. <a href="https://www.atlassian.com/agile/product-management/requirements" target="_blank" rel="noopener noreferrer">https://www.atlassian.com/agile/product-management/requirements</a> (accessed 23 December 2026).</p>
+<p class="article-reference">Schwaber, K. and Sutherland, J. (2020). The Scrum Guide. November 2020 edition. <a href="https://scrumguides.org/scrum-guide.html" target="_blank" rel="noopener noreferrer">https://scrumguides.org/scrum-guide.html</a> (accessed 23 December 2026).</p>
+<p class="article-reference">Scrum.org. (2024). The Evidence-Based Management Guide: Improving Value Delivery under Conditions of Uncertainty. May 2024. <a href="https://www.scrum.org/resources/online-evidence-based-management-guide" target="_blank" rel="noopener noreferrer">https://www.scrum.org/resources/online-evidence-based-management-guide</a> (accessed 23 December 2026).</p>
+<p class="article-reference">Torres, T. (2023, 2 August). Everyone Can Do Continuous Discovery—Even You! Here’s How. Product Talk. <a href="https://www.producttalk.org/getting-started-with-discovery/" target="_blank" rel="noopener noreferrer">https://www.producttalk.org/getting-started-with-discovery/</a> (accessed 23 December 2026).</p>
+</article>
+</div>
+<footer class="article-footer"><div class="article-footer-inner"><span>Harshini Mohan Kumar</span><a href="../../#articles">Back to articles</a></div>
+</footer>
+<script>
+(() => {
+ const article = document.querySelector('#article-text');
+ const headings = [...article.querySelectorAll('h2[id]')];
+ const links = [...document.querySelectorAll('[data-article-section]')];
+ const contents = document.querySelector('.article-contents details');
+ const summary = contents.querySelector('summary');
+ const compact = matchMedia('(max-width: 1000px)');
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+ const progressBars = [...document.querySelectorAll('[role="progressbar"]')];
+ const values = [...document.querySelectorAll('.article-progress-value')];
+ const ring = document.querySelector('.article-progress-ring');
+ let queued = false;
+ function update() {
+  queued = false;
+  const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+  const fraction = max > 0 ? Math.max(0,Math.min(1,scrollY/max)) : 0;
+  const percent = Math.floor(fraction*100);
+  values.forEach(value => { value.textContent = percent + '%'; });
+  progressBars.forEach(bar => { bar.setAttribute('aria-valuenow',String(percent)); });
+  ring.setAttribute('stroke-dashoffset',String(100-fraction*100));
+  const topbar = document.querySelector('.article-topbar').getBoundingClientRect().height;
+  const threshold = topbar + (compact.matches ? summary.getBoundingClientRect().height : 0) + 32;
+  let current = null;
+  for (const heading of headings) {
+   if (heading.getBoundingClientRect().top <= threshold) current = heading.id;
+   else break;
+  }
+  if (max > 0 && scrollY >= max-2) current = headings.at(-1).id;
+  links.forEach(link => {
+   if (link.dataset.articleSection===current) link.setAttribute('aria-current','location');
+   else link.removeAttribute('aria-current');
+  });
+ }
+ function schedule() { if (!queued) { queued=true; requestAnimationFrame(update); } }
+ function setContentsLayout() {
+  contents.open = !compact.matches;
+  summary.tabIndex = compact.matches ? 0 : -1;
+  schedule();
+ }
+ summary.addEventListener('click', event => { if (!compact.matches) event.preventDefault(); });
+ links.forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  if (compact.matches) contents.open=false;
+  const target=document.getElementById(link.dataset.articleSection);
+  const header=document.querySelector('.article-topbar').getBoundingClientRect().height;
+  const offset=header + (compact.matches ? summary.getBoundingClientRect().height : 0) + 20;
+  history.replaceState(null,'',link.getAttribute('href'));
+  window.scrollTo({top:Math.max(0,scrollY+target.getBoundingClientRect().top-offset),behavior:reduced.matches?'auto':'smooth'});
+  target.setAttribute('tabindex','-1');
+  target.focus({preventScroll:true});
+  schedule();
+ }));
+ contents.addEventListener('toggle',schedule);
+ compact.addEventListener('change',setContentsLayout);
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',schedule);
+ window.addEventListener('load',schedule);
+ if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(article);
+ setContentsLayout();
+ update();
+})();
+</script>
+
+<script>
+// Content is visible without JavaScript; motion runs only once on entry.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+ const figureObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+   if (entry.isIntersecting) {
+    entry.target.classList.add('reveal-in');
+    figureObserver.unobserve(entry.target);
+   }
+  });
+ }, {threshold:0.08});
+ document.querySelectorAll('.visual').forEach(figure => figureObserver.observe(figure));
+}
+</script>
+</body>
+</html>
